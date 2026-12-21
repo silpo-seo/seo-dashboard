@@ -444,41 +444,57 @@ td { padding: 12px 18px; font-size: 12px; color: var(--text); }
   <!-- HELP MODULE -->
   <div id="helpModulePanel" class="help-container" style="display:none;">
     <div class="help-hero-card">
-      <div class="help-hero-title">📖 SEO & Commercial Intelligence Radar: Довідка користувача</div>
+      <div class="help-hero-title">📖 Радар ринку Сільпо: як користуватися</div>
       <div class="help-hero-p">
-        Цей дашборд — інструмент ринкової розвідки для комерційного відділу, категорійних менеджерів, маркетингу та SEO-команди мережі «Сільпо». Він автоматично моніторить позиції та попит конкурентів в українському e-commerce, допомагаючи оперативно знаходити трендові товари, нові ніші та оцінювати реальну частку ринку.
+        Дашборд для SEO, комерції та категорійних менеджерів. Він щотижня показує, які товари й ніші приносять конкурентам пошуковий трафік, що з цього росте, і чи є це в Сільпо та як нас видно в Google за тими самими запитами.
       </div>
     </div>
 
     <div class="help-bento-row">
       <div class="help-bento-card" style="border-left: 4px solid #00d4ff;">
-        <div class="help-bento-title" style="color:#00d4ff;">⏱ Як і коли оновлюються дані?</div>
+        <div class="help-bento-title" style="color:#00d4ff;">⏱ Звідки дані й коли оновлюються</div>
         <ul class="help-bento-list">
-          <li><span>📅</span> <div><strong style="color:var(--text);">Регулярність:</strong> Дані збираються та оновлюються щопонеділка вранці.</div></li>
-          <li><span>🌐</span> <div><strong style="color:var(--text);">Джерела інформації:</strong> Органічна видача Google Україна (ТОП-10 результатів), щотижневі зрізи динаміки пошукових запитів Google Trends та відкриті каталоги ключових гравців ринку.</div></li>
-          <li><span>📊</span> <div><strong style="color:var(--text);">Порівняння WoW:</strong> У розділі SOV показники порівнюються з попереднім тижнем. У «Радарі товарів» і «Категоріях» – зі зрізом близько місяця тому, бо Serpstat оновлює ці дані не щотижня. Дату порівняння можна змінити.</div></li>
+          <li><span>📅</span> <div><strong style="color:var(--text);">Щопонеділка о 6:00</strong> дані оновлюються самі. Дата останнього зрізу – угорі праворуч.</div></li>
+          <li><span>🔎</span> <div><strong style="color:var(--text);">Конкуренти (Serpstat):</strong> сторінки MakeUp, Rozetka, Eva, MauDau і Zakaz, які збирають трафік із Google, та запити, за якими вони в топі.</div></li>
+          <li><span>📈</span> <div><strong style="color:var(--text);">Сільпо (Search Console):</strong> позиції silpo.ua за останні 28 днів по Україні – за тими самими запитами, за якими в топі конкуренти. Так порівняння чесне: ті самі запити для всіх.</div></li>
+          <li><span>🏪</span> <div><strong style="color:var(--text);">Каталог Сільпо:</strong> товарний сайтмеп silpo.ua. Поки він закритий для сервера, беремо картки товарів, які Google показував за 28 днів.</div></li>
+          <li><span>📊</span> <div><strong style="color:var(--text);">З чим порівнюємо:</strong> SOV – з попереднім тижнем. Товари й ніші – зі зрізом приблизно місяць тому, бо Serpstat оновлює ці дані не щотижня. Дату порівняння можна змінити.</div></li>
         </ul>
       </div>
 
       <div class="help-bento-card" style="border-left: 4px solid #16a34a;">
-        <div class="help-bento-title" style="color:#16a34a;">🚀 Швидкі дії в дашборді</div>
+        <div class="help-bento-title" style="color:#16a34a;">🎯 Як читати колонку «У Сільпо»</div>
         <ul class="help-bento-list">
-          <li><span>🔍</span> <div><strong style="color:var(--text);">Фільтрація:</strong> Використовуйте селектори конкурентів, категорійні плитки та пошуковий рядок для миттєвої сегментації.</div></li>
-          <li><span>🎯</span> <div><strong style="color:var(--text);">У Сільпо:</strong> «Є» – той самий товар у сайтмепі silpo.ua. «Є схожий» – збіг за назвою, варто глянути. «Перевірити наявність» – схожої назви в сайтмепі немає. Позиції – із Search Console за останні 28 днів, за тими самими запитами, за якими в топі конкуренти. «Топ-10: 3 із 40» – за трьома з сорока запитів ми в першій десятці. Рідкісні запити Google приховує, тому «не видно» іноді означає «майже немає показів».</div></li>
-          <li><span>🗂</span> <div><strong style="color:var(--text);">Статус і коментар:</strong> Позначайте рішення просто в таблиці, їх бачать усі. Що «Завели» чи «Не беремо», у тижневий дайджест більше не потрапляє.</div></li>
-          <li><span>📥</span> <div><strong style="color:var(--text);">Експорт у CSV:</strong> Кожна таблиця має кнопку вивантаження для глибшого власного аналізу в Excel або Google Таблицях.</div></li>
-          <li><span>⚡</span> <div><strong style="color:var(--text);">Динаміка:</strong> «🚀 Ростуть» – від +20% і +50 візитів. «👥 Ростуть у кількох» – одразу у двох і більше конкурентів, найсильніший сигнал. «🆕 Вперше в топі» – раніше не потрапляли в збір і тримаються щонайменше два зрізи. «🏆 Стабільні хіти» – у топі щонайменше 7 з останніх 8 зрізів, і трафік тримається.</div></li>
+          <li><span>✅</span> <div><strong style="color:var(--text);">Є</strong> – той самий товар є в Сільпо. <strong style="color:var(--text);">Є схожий</strong> – збіг за назвою або Google показує нашу схожу картку: варто глянути очима, бо бренд чи об'єм можуть відрізнятися.</div></li>
+          <li><span>🔗</span> <div><strong style="color:var(--text);">↗ назва</strong> – посилання на нашу картку. <strong style="color:var(--text);">схожий ↗</strong> – ще до трьох близьких карток (інший смак, об'єм, модифікація).</div></li>
+          <li><span>📍</span> <div><strong style="color:var(--text);">позиція 7</strong> – за запитом конкурента Google показує нашу картку на 7 місці. <strong style="color:var(--text);">розділ на позиції 27</strong> – показує не картку, а категорію чи фільтр. <strong style="color:var(--text);">не видно в Google</strong> – товар є, але за цими запитами нас не показують.</div></li>
+          <li><span>🟠</span> <div><strong style="color:var(--text);">Інший товар у Google</strong> – такого самого товару не знайшли, а Google за цим запитом показує іншу нашу картку. Перевір: це заміна чи прогалина.</div></li>
+          <li><span>🔴</span> <div><strong style="color:var(--text);">Перевірити наявність</strong> – схожого товару в каталозі не знайшли. Часто це справжня прогалина в асортименті.</div></li>
+          <li><span>📂</span> <div><strong style="color:var(--text);">У нішах: «Топ-10: 4 із 121, видно за 49»</strong> – конкуренти в топі за 121 запитом цієї ніші, Google показує нас за 49, у першій десятці ми за 4. <strong style="color:var(--text);">мало даних</strong> – запитів менше п'яти.</div></li>
+          <li><span>ℹ️</span> <div>Рідкісні запити Search Console приховує, тому «не видно» іноді означає «майже немає показів».</div></li>
         </ul>
       </div>
     </div>
 
+    <div class="help-bento-card" style="border-left: 4px solid #f59e0b;">
+      <div class="help-bento-title" style="color:#f59e0b;">🚀 Швидкі дії</div>
+      <ul class="help-bento-list">
+        <li><span>⚡</span> <div><strong style="color:var(--text);">Готові добірки:</strong> «🚀 Ростуть» – від +20% і +50 візитів. «👥 Ростуть у кількох» – одразу у двох і більше конкурентів, найсильніший сигнал. «🆕 Вперше в топі» – нове й тримається щонайменше два зрізи. «🏆 Стабільні хіти» – у топі 7 з останніх 8 зрізів. «🎯 Перевірити наявність» (товари) і «🎯 Де ми слабкі» (ніші, де ми в топ-10 менш ніж за третиною попиту) – наші прогалини.</div></li>
+        <li><span>🔍</span> <div><strong style="color:var(--text);">Фільтри:</strong> конкурент, плитки напрямків, статус, пошук за назвою, категорією чи брендом. У нішах ще є вибір: основні ніші, дрібні (до 1 000 візитів), сторінки брендів або все разом.</div></li>
+        <li><span>📉</span> <div><strong style="color:var(--text);">Тренд і деталі:</strong> маленький графік – трафік за всі зрізи. Натисни на рядок (▶), щоб побачити всі сторінки конкурентів і запити.</div></li>
+        <li><span>🗂</span> <div><strong style="color:var(--text);">Статус і коментар:</strong> «Передали комерції», «SEO в роботі», «Заводимо», «Завели», «Не беремо». Зберігається одразу, видно всім і лишається наступних тижнів. Коментар – у розгорнутому рядку. «Не беремо» стає блідим.</div></li>
+        <li><span>📬</span> <div><strong style="color:var(--text);">Дайджест у Telegram:</strong> щопонеділка – ніші й товари, що найбільше ростуть. Що «Завели» чи «Не беремо», туди більше не потрапляє.</div></li>
+        <li><span>📥</span> <div><strong style="color:var(--text);">Експорт CSV:</strong> таблиця разом зі статусами, коментарями й посиланнями на Сільпо – для Excel або Google Таблиць.</div></li>
+      </ul>
+    </div>
+
     <div class="help-bento-card">
-      <div class="help-bento-title" style="color:var(--text);">🎯 Що можна знайти у вкладках звіту? (Швидкий перехід)</div>
+      <div class="help-bento-title" style="color:var(--text);">🧭 Вкладки (швидкий перехід)</div>
       <div class="help-modules-grid">
         <div class="help-mod-box help-mod-sov">
           <div>
             <div class="help-mod-title">🎯 1. Частка ринку (SOV)</div>
-            <div class="help-mod-desc">Показує, хто з ритейлерів (Сільпо, Rozetka, Zakaz, Eva тощо) забирає найбільше пошукового трафіку. Допомагає зрозуміти нашу загальну видимість на ринку порівняно з іншими.</div>
+            <div class="help-mod-desc">Хто з ритейлерів забирає найбільше пошукового трафіку за нашими відстежуваними запитами, і де в цьому Сільпо.</div>
           </div>
           <button type="button" class="help-quick-btn" onclick="goToModule('sov')">Перейти до SOV →</button>
         </div>
@@ -486,7 +502,7 @@ td { padding: 12px 18px; font-size: 12px; color: var(--text); }
         <div class="help-mod-box help-mod-prod">
           <div>
             <div class="help-mod-title">🛍 2. Радар Товарів (SKU)</div>
-            <div class="help-mod-desc">Конкретні товари, які знаходять у конкурентів: хто їх продає, чи росте попит, чи це тренд, чи разовий стрибок. Рішення по кожному можна позначити тут же.</div>
+            <div class="help-mod-desc">Один рядок – один товар в усіх конкурентів. Хто в топі, чи росте попит, чи є товар у Сільпо (з посиланням на нашу картку) і як нас видно в Google.</div>
           </div>
           <button type="button" class="help-quick-btn" onclick="goToModule('products')">Перейти до Товарів →</button>
         </div>
@@ -494,7 +510,7 @@ td { padding: 12px 18px; font-size: 12px; color: var(--text); }
         <div class="help-mod-box help-mod-cat">
           <div>
             <div class="help-mod-title">📂 3. Категорії та Ніші</div>
-            <div class="help-mod-desc">Ніші ринку одним рядком: сумарний трафік, лідери й динаміка. Допомагає обирати, які напрямки розвивати.</div>
+            <div class="help-mod-desc">Один рядок – одна ніша: сумарний трафік конкурентів, лідери, динаміка і наша видимість за запитами ніші. Допомагає обирати, які напрямки розвивати.</div>
           </div>
           <button type="button" class="help-quick-btn" onclick="goToModule('categories')">Перейти до Категорій →</button>
         </div>
@@ -502,73 +518,21 @@ td { padding: 12px 18px; font-size: 12px; color: var(--text); }
         <div class="help-mod-box help-mod-promo">
           <div>
             <div class="help-mod-title">🔥 4. Промо та Тренди</div>
-            <div class="help-mod-desc">Графіки інтересу споживачів у Google Trends (вгорі) + активні промо-лендінги та знижки конкурентів (у таблиці знизу) для відстеження маркетингових активностей.</div>
+            <div class="help-mod-desc">Графіки інтересу в Google Trends (вгорі) та активні промо-сторінки й знижки конкурентів (у таблиці).</div>
           </div>
           <button type="button" class="help-quick-btn" onclick="goToModule('promo')">Перейти до Промо →</button>
         </div>
       </div>
     </div>
 
-    <!-- ДЕТАЛЬНИЙ БЛОК ПРИЧИН ТА НАВЧАННЯ СИСТЕМИ -->
-    <div class="help-bento-card">
-      <div class="help-bento-title" style="color:var(--text);">✏️ Чому категорія може бути неточною та як навчити систему?</div>
-      
-      <div style="font-size:12.5px; color:var(--text); line-height:1.6; margin-bottom:14px;">
-        Категорія визначається автоматично: спершу за розділом сайту конкурента, потім за тим самим товаром в іншого конкурента, далі за сайтмепом silpo.ua і словником. Виправляти вручну не обов’язково. Неточності трапляються у 4 типових ситуаціях:
-      </div>
-
-      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:12px; margin-bottom:20px;">
-        <div style="background:var(--surface2); border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:8px; padding:12px 14px;">
-          <div style="font-weight:700; font-size:11.5px; color:var(--accent); margin-bottom:4px;">1. Багатозначні слова (омоніми)</div>
-          <div style="font-size:11px; color:var(--muted); line-height:1.5;">Слово <em>«масло»</em> може бути вершковим (FMCG), ефірним (Краса) або машинним (Авто). <em>«Чайник»</em> — це і посуд, і побутова техніка.</div>
-        </div>
-
-        <div style="background:var(--surface2); border:1px solid var(--border); border-left:3px solid #00d4ff; border-radius:8px; padding:12px 14px;">
-          <div style="font-weight:700; font-size:11.5px; color:#00d4ff; margin-bottom:4px;">2. Технічні артикули та бренди</div>
-          <div style="font-size:11px; color:var(--muted); line-height:1.5;">Якщо в URL сторінки замість назви лише код (наприклад, <code>/p198320/</code>) або бренд широкого профілю (<em>Philips, Xiaomi</em>), системі важко вгадати точний товар.</div>
-        </div>
-
-        <div style="background:var(--surface2); border:1px solid var(--border); border-left:3px solid #f43f5e; border-radius:8px; padding:12px 14px;">
-          <div style="font-weight:700; font-size:11.5px; color:#f43f5e; margin-bottom:4px;">3. Трендові новинки ринку</div>
-          <div style="font-size:11px; color:var(--muted); line-height:1.5;">Для нових трендів чи специфічного імпорту в системі ще немає словникового правила, тому вони тимчасово отримують категорію <strong>«Інше»</strong>.</div>
-        </div>
-
-        <div style="background:var(--surface2); border:1px solid var(--border); border-left:3px solid #a855f7; border-radius:8px; padding:12px 14px;">
-          <div style="font-weight:700; font-size:11.5px; color:#a855f7; margin-bottom:4px;">4. Змішані лістинги маркетплейсів</div>
-          <div style="font-size:11px; color:var(--muted); line-height:1.5;">Конкуренти нерідко поєднують різні типи товарів в один акційний фільтр або створюють спільні каталоги (наприклад, промо «Подарунки»).</div>
-        </div>
-      </div>
-
-      <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--text); margin-bottom:10px;">
-        Як виправити це за 4 кроки:
-      </div>
-
-      <div class="help-stepper-grid">
-        <div class="help-step-card step-1">
-          <div class="help-step-badge">КРОК 1</div>
-          <div class="help-step-name">Клікніть ✏️</div>
-          <div class="help-step-text">Біля будь-якого товару чи категорії в таблиці натисніть іконку олівця (Редагувати).</div>
-        </div>
-        <div class="help-step-card step-2">
-          <div class="help-step-badge">КРОК 2</div>
-          <div class="help-step-name">Уточніть назву</div>
-          <div class="help-step-text">За потреби введіть зрозумілу назву (наприклад, замість технічного артикулу — конкретний товар).</div>
-        </div>
-        <div class="help-step-card step-3">
-          <div class="help-step-badge">КРОК 3</div>
-          <div class="help-step-name">Оберіть напрямок</div>
-          <div class="help-step-text">Виберіть правильну категорію зі списку (Продукти, Краса та догляд, МПТ, Дім та посуд тощо).</div>
-        </div>
-        <div class="help-step-card step-4">
-          <div class="help-step-badge">КРОК 4</div>
-          <div class="help-step-name">Збережіть</div>
-          <div class="help-step-text">Якщо правка стосується всіх схожих товарів, впишіть слово або фразу-правило: одразу видно, скільки сторінок зачепить. Натисніть «Зберегти».</div>
-        </div>
-      </div>
-
-      <div style="margin-top:14px; font-size:12px; color:var(--text); background:rgba(0, 212, 255, 0.06); border:1px solid rgba(0, 212, 255, 0.25); border-radius:8px; padding:12px 16px;">
-        💡 <strong>Як це працює далі:</strong> Коли з’явилось «Збережено», правку бачать усі колеги, і вона діє в наступних зрізах. Правка сторінки діє лише на цю сторінку, правило-фраза – на всі товари з цією фразою. Система також враховує правки сусідніх сторінок того самого розділу.
-    </div>
+    <div class="help-bento-card" style="border-left: 4px solid #a855f7;">
+      <div class="help-bento-title" style="color:#a855f7;">✏️ Категорії й назви: що робиться само і як виправити</div>
+      <ul class="help-bento-list">
+        <li><span>🤖</span> <div><strong style="color:var(--text);">Само:</strong> напрямок визначається за розділом сайту конкурента → за тим самим товаром в іншого конкурента → за каталогом Сільпо → за словником. Вручну правити не обов'язково.</div></li>
+        <li><span>⚠️</span> <div><strong style="color:var(--text);">Де помиляється:</strong> багатозначні слова («масло», «чайник»), сторінки з кодом замість назви чи з брендом широкого профілю (Philips, Xiaomi), свіжі тренди, змішані промо-добірки. Назва береться з адреси сторінки або головного запиту, тому іноді виходить «14 a» замість «Samsung A14».</div></li>
+        <li><span>🖊</span> <div><strong style="color:var(--text);">Як виправити:</strong> натисни ✏️ біля рядка → за потреби впиши нормальну назву → обери напрямок → «Зберегти». Щоб правка діяла на всі схожі товари, впиши слово-правило: одразу видно, скільки сторінок воно зачепить. Можна позначити кілька рядків галочками й змінити разом.</div></li>
+        <li><span>💡</span> <div>Після «Збережено» правку бачать усі, і вона діє в наступних зрізах. Позначка ✓ біля напрямку означає, що його задали вручну.</div></li>
+      </ul>
     </div>
   </div>
 
