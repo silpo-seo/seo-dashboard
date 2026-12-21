@@ -1804,6 +1804,7 @@ function silpoInfo(id, name) {
     if (seen?.card) return { code: 'top', text: hit ? (hit.exact ? 'Є' : 'Є схожий') : 'Є схожий', sub: `позиція ${Math.round(seen.pos)}`, url: seen.url, title: `За запитом «${seen.keyword}» Google показує нашу картку товару` };
     const byCategory = seen ? `розділ на позиції ${Math.round(seen.pos)}` : '';
     if (hit) return { code: 'top', text: hit.exact ? 'Є' : 'Є схожий', sub: seen ? byCategory : _silpoData.gsc?.endDate ? 'не видно в Google' : '', url: hit.url, title: `Товар у Сільпо: ${hit.name}` };
+    if (!_silpoData.catalog_size) return { code: '', text: '', sub: byCategory, url: seen?.url };
     return { code: 'no', text: 'Перевірити наявність', sub: byCategory, url: seen?.url, title: 'Схожого товару в сайтмепі silpo.ua немає' };
   }
   const o = _silpoData?.niches?.[name];
