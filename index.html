@@ -1801,9 +1801,13 @@ function silpoInfo(id, name) {
   if (activeModule === 'products') {
     if (!_silpoData?.catalog_size && !_silpoData?.gsc?.endDate) return { code: '', text: '' };
     const hit = _silpoData.products?.[id.slice(2)], seen = _silpoData.positions?.[id.slice(2)];
-    if (seen?.card) return { code: 'top', text: hit ? (hit.exact ? 'Є' : 'Є схожий') : 'Є схожий', sub: `позиція ${Math.round(seen.pos)}`, url: seen.url, title: `За запитом «${seen.keyword}» Google показує нашу картку товару` };
+    const links = [];
+    for (const x of [seen?.card ? { url: seen.url, name: '' } : null, hit, ...(hit?.more || []).map(m => ({ ...m, similar: true }))]) {
+      if (x?.url && !links.some(l => l.url === x.url)) links.push({ url: x.url, similar: x.similar, name: x.name || decodeURIComponent(x.url.split('/product/')[1] || x.url).replace(/-\d+$/, '').replace(/-/g, ' ') });
+    }
+    if (seen?.card) return { code: 'top', links, text: hit ? (hit.exact ? 'Є' : 'Є схожий') : 'Є схожий', sub: `позиція ${Math.round(seen.pos)}`, url: seen.url, title: `За запитом «${seen.keyword}» Google показує нашу картку товару` };
     const byCategory = seen ? `розділ на позиції ${Math.round(seen.pos)}` : '';
-    if (hit) return { code: 'top', text: hit.exact ? 'Є' : 'Є схожий', sub: seen ? byCategory : _silpoData.gsc?.endDate ? 'не видно в Google' : '', url: hit.url, title: `Товар у Сільпо: ${hit.name}` };
+    if (hit) return { code: 'top', links, text: hit.exact ? 'Є' : 'Є схожий', sub: seen ? byCategory : _silpoData.gsc?.endDate ? 'не видно в Google' : '', url: hit.url, title: `Товар у Сільпо: ${hit.name}` };
     if (!_silpoData.catalog_size) return { code: '', text: '', sub: byCategory, url: seen?.url };
     return { code: 'no', text: 'Перевірити наявність', sub: byCategory, url: seen?.url, title: 'Схожого товару в сайтмепі silpo.ua немає' };
   }
@@ -1903,7 +1907,7 @@ function renderEntityTable(tbody) {
       <td><div class="ent-name">${escapeHTML(e.name)}</div><div class="ent-sub">${[query, link].filter(Boolean).join(' · ')}</div></td>
       <td><div class="comp-list">${e.comps.map(c => `<span class="comp-badge" title="${fmtNum(c.traffic)} візитів">${escapeHTML(c.name.replace(/(\.com)?\.ua$/, ''))}${c.growing ? '<span class="comp-up" title="Росте">↑</span>' : ''}</span>`).join('')}</div></td>
       <td onclick="event.stopPropagation();"><div class="cluster-badge-wrap"><span class="cluster-badge cl-${e.category || 'other'}">${escapeHTML(CLUSTER_NAMES[e.category] || e.category || 'Інше')}</span><button type="button" class="edit-cat-btn" title="${one ? 'Змінити категорію чи назву' : 'Змінити категорію всіх сторінок рядка'}" onclick="${one ? `openEditModalByIndex(${idx}, event)` : `editEntityPages(${idx}, event)`}">✏️</button>${e.category_src === 'manual' ? '<span title="Задано вручну" style="color:var(--green); font-size:11px;">✓</span>' : ''}</div></td>
-      ${showSilpo ? `<td title="${escapeHTML(sl.title || '')}">${/^https?:\/\//.test(sl.url || '') ? `<a href="${escapeHTML(sl.url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">${slText}</a>` : slText}${sl.sub ? `<div class="ent-sub">${escapeHTML(sl.sub)}</div>` : ''}</td>` : ''}
+      ${showSilpo ? `<td title="${escapeHTML(sl.title || '')}">${/^https?:\/\//.test(sl.url || '') ? `<a href="${escapeHTML(sl.url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">${slText}</a>` : slText}${sl.sub ? `<div class="ent-sub">${escapeHTML(sl.sub)}</div>` : ''}${(sl.links || []).map(l => `<div class="ent-sub"><a href="${escapeHTML(l.url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" title="${escapeHTML(l.url)}">${l.similar ? 'схожий ' : ''}↗ ${escapeHTML(l.name.length > 38 ? l.name.slice(0, 36) + '…' : l.name)}</a></div>`).join('')}</td>` : ''}
       <td class="num" style="font-weight:700; color:var(--green);">${fmtNum(e.traffic)}</td>
       <td>${sparkline(e.spark, dates)}</td>
       <td class="num">${entityDynamics(e)}</td>
@@ -1980,7 +1984,7 @@ function exportEntitiesCSV() {
   const headers = [activeModule === 'products' ? 'Товар' : 'Ніша', 'Головний запит', 'Хто в топі', 'Напрямок', 'У Сільпо', 'Трафік', 'Динаміка %', 'Динаміка, візитів', 'Статус', 'Коментар', 'Сторінки'];
   const rows = filteredTableRows.map(e => {
     const st = entityStatus(e);
-    return [e.name, e.top_keyword || '', e.comps.map(c => c.name).join(', '), CLUSTER_NAMES[e.category] || 'Інше', [e.silpo.text, e.silpo.sub].filter(Boolean).join(', '), Math.round(e.traffic),
+    return [e.name, e.top_keyword || '', e.comps.map(c => c.name).join(', '), CLUSTER_NAMES[e.category] || 'Інше', [e.silpo.text, e.silpo.sub, ...(e.silpo.links || []).map(l => l.url)].filter(Boolean).join(', '), Math.round(e.traffic),
       e.wow_pct === null ? '' : e.wow_pct.toFixed(1), Math.round(e.wow_delta) || '', STATUS_LABELS[st.status] || '', st.comment || '', rowUrls(e).join(' ')];
   });
   downloadCSV(`${activeModule}_export_${document.getElementById('periodSelect')?.value || 'data'}.csv`, headers, rows);
