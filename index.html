@@ -1805,7 +1805,7 @@ function silpoInfo(id, name) {
     for (const x of [seen?.card ? { url: seen.url, name: '' } : null, hit, ...(hit?.more || []).map(m => ({ ...m, similar: true }))]) {
       if (x?.url && !links.some(l => l.url === x.url)) links.push({ url: x.url, similar: x.similar, name: x.name || decodeURIComponent(x.url.split('/product/')[1] || x.url).replace(/-\d+$/, '').replace(/-/g, ' ') });
     }
-    if (seen?.card) return { code: hit ? 'top' : 'low', links, text: hit ? (hit.exact ? 'Є' : 'Є схожий') : 'Інший товар у Google', sub: `позиція ${Math.round(seen.pos)}`, url: seen.url, title: hit ? `За запитом «${seen.keyword}» Google показує нашу картку товару` : `Такого самого товару не знайдено, але за запитом «${seen.keyword}» Google показує іншу нашу картку. Перевір, чи це заміна, чи товару немає` };
+    if (seen?.card) return { code: hit || seen.same ? 'top' : 'low', links, text: hit ? (hit.exact ? 'Є' : 'Є схожий') : seen.same ? 'Є схожий' : 'Інший товар у Google', sub: `позиція ${Math.round(seen.pos)}`, url: seen.url, title: hit || seen.same ? `За запитом «${seen.keyword}» Google показує нашу картку товару` : `Такого самого товару не знайдено, але за запитом «${seen.keyword}» Google показує іншу нашу картку. Перевір, чи це заміна, чи товару немає` };
     const byCategory = seen ? `розділ на позиції ${Math.round(seen.pos)}` : '';
     if (hit) return { code: 'top', links, text: hit.exact ? 'Є' : 'Є схожий', sub: seen ? byCategory : _silpoData.gsc?.endDate ? 'не видно в Google' : '', url: hit.url, title: `Товар у Сільпо: ${hit.name}` };
     if (!_silpoData.catalog_size) return { code: '', text: '', sub: byCategory, url: seen?.url };
