@@ -52,6 +52,25 @@ header {
   display: flex; align-items: center; justify-content: space-between;
   margin-bottom: 20px;
 }
+.ent-name { font-weight: 700; font-size: 13px; color: var(--text); margin-bottom: 2px; }
+.ent-sub { font-size: 11px; color: var(--muted); }
+.ent-sub a { color: var(--muted); }
+.ent-skip td { opacity: .5; }
+.comp-list { display: flex; flex-wrap: wrap; gap: 4px; max-width: 230px; }
+.comp-list .comp-badge { white-space: nowrap; }
+.comp-up { color: var(--green); font-weight: 700; margin-left: 3px; }
+.silpo-tag { display: inline-block; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.silpo-top { color: var(--green); } .silpo-low { color: var(--accent); } .silpo-no { color: var(--warn); } .silpo-na { color: var(--muted); font-weight: 400; }
+.status-select { background: var(--surface2); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 5px 6px; font-family: inherit; font-size: 11px; max-width: 150px; }
+.status-select.is-set { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+.ent-note { font-size: 11px; color: var(--muted); max-width: 170px; margin-top: 4px; white-space: normal; }
+.ent-details { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 20px; }
+.ent-details h4 { font-size: 11px; color: var(--muted); margin-bottom: 6px; }
+.ent-details table { width: 100%; font-size: 11px; }
+.ent-comment { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.ent-comment input { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 7px 10px; font-family: inherit; font-size: 12px; }
+#eventFilterGroup { flex-wrap: wrap; }
+@media (max-width: 900px) { .ent-details { grid-template-columns: 1fr; } }
 .logo-sub { font-size: 10px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
 .header-title { font-family: 'Unbounded', sans-serif; font-size: 22px; font-weight: 600; color: var(--text); margin-top: 4px; }
 .header-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
@@ -437,7 +456,7 @@ td { padding: 12px 18px; font-size: 12px; color: var(--text); }
         <ul class="help-bento-list">
           <li><span>📅</span> <div><strong style="color:var(--text);">Регулярність:</strong> Дані збираються та оновлюються щопонеділка вранці.</div></li>
           <li><span>🌐</span> <div><strong style="color:var(--text);">Джерела інформації:</strong> Органічна видача Google Україна (ТОП-10 результатів), щотижневі зрізи динаміки пошукових запитів Google Trends та відкриті каталоги ключових гравців ринку.</div></li>
-          <li><span>📊</span> <div><strong style="color:var(--text);">Порівняння WoW:</strong> Кожен показник автоматично порівнюється з попереднім тижнем (Week-over-Week), щоб ви бачили динаміку росту чи просідання попиту.</div></li>
+          <li><span>📊</span> <div><strong style="color:var(--text);">Порівняння WoW:</strong> У розділі SOV показники порівнюються з попереднім тижнем. У «Радарі товарів» і «Категоріях» – зі зрізом близько місяця тому, бо Serpstat оновлює ці дані не щотижня. Дату порівняння можна змінити.</div></li>
         </ul>
       </div>
 
@@ -445,8 +464,10 @@ td { padding: 12px 18px; font-size: 12px; color: var(--text); }
         <div class="help-bento-title" style="color:#16a34a;">🚀 Швидкі дії в дашборді</div>
         <ul class="help-bento-list">
           <li><span>🔍</span> <div><strong style="color:var(--text);">Фільтрація:</strong> Використовуйте селектори конкурентів, категорійні плитки та пошуковий рядок для миттєвої сегментації.</div></li>
+          <li><span>🎯</span> <div><strong style="color:var(--text);">У Сільпо:</strong> «Є» – той самий товар у сайтмепі silpo.ua. «Є схожий» – збіг за назвою, варто глянути. «Перевірити наявність» – схожої назви в сайтмепі немає. Позиції – із Search Console за останні 28 днів, за тими самими запитами, за якими в топі конкуренти. «Топ-10: 3 із 40» – за трьома з сорока запитів ми в першій десятці. Рідкісні запити Google приховує, тому «не видно» іноді означає «майже немає показів».</div></li>
+          <li><span>🗂</span> <div><strong style="color:var(--text);">Статус і коментар:</strong> Позначайте рішення просто в таблиці, їх бачать усі. Що «Завели» чи «Не беремо», у тижневий дайджест більше не потрапляє.</div></li>
           <li><span>📥</span> <div><strong style="color:var(--text);">Експорт у CSV:</strong> Кожна таблиця має кнопку вивантаження для глибшого власного аналізу в Excel або Google Таблицях.</div></li>
-          <li><span>⚡</span> <div><strong style="color:var(--text);">Динаміка:</strong> Спеціальні фільтри «🚀 Зростаючі (+20%..+200%)» та «🆕 Новинки» допомагають сфокусуватися на найважливішому.</div></li>
+          <li><span>⚡</span> <div><strong style="color:var(--text);">Динаміка:</strong> «🚀 Ростуть» – від +20% і +50 візитів. «👥 Ростуть у кількох» – одразу у двох і більше конкурентів, найсильніший сигнал. «🆕 Вперше в топі» – раніше не потрапляли в збір і тримаються щонайменше два зрізи. «🏆 Стабільні хіти» – у топі щонайменше 7 з останніх 8 зрізів, і трафік тримається.</div></li>
         </ul>
       </div>
     </div>
@@ -465,7 +486,7 @@ td { padding: 12px 18px; font-size: 12px; color: var(--text); }
         <div class="help-mod-box help-mod-prod">
           <div>
             <div class="help-mod-title">🛍 2. Радар Товарів (SKU)</div>
-            <div class="help-mod-desc">Список конкретних товарів і новинок, які з'являються в конкурентів (наприклад, трендові солодощі, новинки косметики чи напоїв). Допомагає комерції швидко бачити, що саме шукають покупці.</div>
+            <div class="help-mod-desc">Конкретні товари, які знаходять у конкурентів: хто їх продає, чи росте попит, чи це тренд, чи разовий стрибок. Рішення по кожному можна позначити тут же.</div>
           </div>
           <button type="button" class="help-quick-btn" onclick="goToModule('products')">Перейти до Товарів →</button>
         </div>
@@ -473,7 +494,7 @@ td { padding: 12px 18px; font-size: 12px; color: var(--text); }
         <div class="help-mod-box help-mod-cat">
           <div>
             <div class="help-mod-title">📂 3. Категорії та Ніші</div>
-            <div class="help-mod-desc">Аналіз того, які розділи та підкатегорії найбільше затребувані на ринку. Допомагає планувати розширення нашого асортименту та оцінювати ємність окремих сегментів.</div>
+            <div class="help-mod-desc">Ніші ринку одним рядком: сумарний трафік, лідери й динаміка. Допомагає обирати, які напрямки розвивати.</div>
           </div>
           <button type="button" class="help-quick-btn" onclick="goToModule('categories')">Перейти до Категорій →</button>
         </div>
@@ -493,7 +514,7 @@ td { padding: 12px 18px; font-size: 12px; color: var(--text); }
       <div class="help-bento-title" style="color:var(--text);">✏️ Чому категорія може бути неточною та як навчити систему?</div>
       
       <div style="font-size:12.5px; color:var(--text); line-height:1.6; margin-bottom:14px;">
-        Класифікатор щотижня аналізує десятки тисяч сторінок автоматично за URL та пошуковими запитами Google. Неточності трапляються у 4 типових ситуаціях:
+        Категорія визначається автоматично: спершу за розділом сайту конкурента, потім за тим самим товаром в іншого конкурента, далі за сайтмепом silpo.ua і словником. Виправляти вручну не обов’язково. Неточності трапляються у 4 типових ситуаціях:
       </div>
 
       <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:12px; margin-bottom:20px;">
@@ -541,13 +562,13 @@ td { padding: 12px 18px; font-size: 12px; color: var(--text); }
         <div class="help-step-card step-4">
           <div class="help-step-badge">КРОК 4</div>
           <div class="help-step-name">Збережіть</div>
-          <div class="help-step-text">Залиште позначку «Навчити систему» та натисніть кнопку «Зберегти».</div>
+          <div class="help-step-text">Якщо правка стосується всіх схожих товарів, впишіть слово або фразу-правило: одразу видно, скільки сторінок зачепить. Натисніть «Зберегти».</div>
         </div>
       </div>
 
       <div style="margin-top:14px; font-size:12px; color:var(--text); background:rgba(0, 212, 255, 0.06); border:1px solid rgba(0, 212, 255, 0.25); border-radius:8px; padding:12px 16px;">
-        💡 <strong>Як це працює далі:</strong> Ваше правило миттєво зберігається в базі BigQuery та оновлює дашборд. У наступних щотижневих зрізах система автоматично відноситиме цей товар до вибраної категорії для всіх колег.
-      </div>
+        💡 <strong>Як це працює далі:</strong> Коли з’явилось «Збережено», правку бачать усі колеги, і вона діє в наступних зрізах. Правка сторінки діє лише на цю сторінку, правило-фраза – на всі товари з цією фразою. Система також враховує правки сусідніх сторінок того самого розділу.
+    </div>
     </div>
   </div>
 
@@ -564,9 +585,17 @@ td { padding: 12px 18px; font-size: 12px; color: var(--text); }
 
     <div class="preset-group" id="eventFilterGroup">
       <button type="button" class="preset-btn active" onclick="setEventFilter('all', this)">Всі</button>
-      <button type="button" class="preset-btn" onclick="setEventFilter('spikes', this)">🚀 Зростаючі (+20%..+200%)</button>
-      <button type="button" class="preset-btn" onclick="setEventFilter('new', this)">🆕 Новинки</button>
+      <button type="button" class="preset-btn" onclick="setEventFilter('spikes', this)" title="Від +20% і щонайменше +50 візитів проти дати порівняння">🚀 Ростуть</button>
+      <button type="button" class="preset-btn" onclick="setEventFilter('multi', this)" title="Зростання одразу щонайменше у двох конкурентів">👥 Ростуть у кількох</button>
+      <button type="button" class="preset-btn" onclick="setEventFilter('new', this)" title="Вперше потрапили в наш збір після дати порівняння і тримаються щонайменше два зрізи">🆕 Вперше в топі</button>
+      <button type="button" class="preset-btn" onclick="setEventFilter('stable', this)" title="У топі щонайменше 7 з останніх 8 зрізів, і трафік тримається">🏆 Стабільні хіти</button>
+      <button type="button" class="preset-btn" id="gapPresetBtn" style="display:none;" onclick="setEventFilter('gap', this)">🎯 Перевірити наявність</button>
     </div>
+
+    <select class="filter-select" id="statusFilter" onchange="applyFilters()"></select>
+    <select class="filter-select" id="nicheView" onchange="onNicheViewChange()" style="display:none;" aria-label="Що показувати">
+      <option value="main">Основні ніші</option><option value="small">Дрібні ніші</option><option value="brands">Сторінки брендів</option><option value="all">Усе разом</option>
+    </select>
 
     <div style="display:flex; align-items:center; gap:6px; margin-left:auto;">
       <span style="font-size:11px; color:var(--muted);">Зріз:</span>
@@ -800,6 +829,8 @@ td { padding: 12px 18px; font-size: 12px; color: var(--text); }
 
 </div>
 
+<div id="toast" role="status" style="display:none; position:fixed; top:20px; right:20px; z-index:1100; max-width:360px; background:var(--surface2); color:var(--text); border:1px solid var(--green); border-radius:10px; padding:12px 18px; font-size:12px; box-shadow:0 10px 30px rgba(0,0,0,.4);"></div>
+
 <!-- BULK ACTIONS BAR -->
 <div class="bulk-bar" id="bulkBar">
   <div class="bulk-bar-count">Обрано: <strong id="bulkSelectedCount">0</strong> об'єктів</div>
@@ -820,7 +851,7 @@ td { padding: 12px 18px; font-size: 12px; color: var(--text); }
     <div class="modal-form-group">
       <span class="modal-label">Уточнена / скоригована назва (необов'язково):</span>
       <input class="modal-input" id="modalCustomTitle" placeholder="наприклад: Бездротові навушники або Мобільний телефон Hammer Energy X...">
-      <div class="modal-help-text">Замінить технічну назву в таблиці та стане точним ключем для навчання класифікатора.</div>
+      <div class="modal-help-text">Замінить назву цієї сторінки в таблиці. Залиш порожнім, щоб назва не змінилась.</div>
     </div>
 
     <div class="modal-form-group">
@@ -851,14 +882,15 @@ td { padding: 12px 18px; font-size: 12px; color: var(--text); }
       </select>
     </div>
 
-    <label class="modal-checkbox">
-      <input type="checkbox" id="modalGlobalApply" checked>
-      <span>Навчити систему (поширити правило на всі схожі товари в майбутніх парсингах)</span>
-    </label>
+    <div class="modal-form-group">
+      <span class="modal-label">Правило для всіх схожих товарів (необов'язково):</span>
+      <input class="modal-input" id="modalPhrase" placeholder="слово або фраза, наприклад: корм для котів" oninput="updatePhrasePreview()">
+      <div class="modal-help-text" id="modalPhrasePreview"></div>
+    </div>
 
     <div class="modal-actions">
       <button type="button" class="export-btn" onclick="closeEditModal()">Скасувати</button>
-      <button type="button" class="export-btn" style="background:var(--accent); color:var(--bg); border-color:var(--accent);" onclick="saveCategoryOverride()">Зберегти</button>
+      <button type="button" class="export-btn" style="background:var(--accent); color:var(--bg); border-color:var(--accent);" id="modalSaveBtn" onclick="saveCategoryOverride()">Зберегти</button>
     </div>
   </div>
 </div>
@@ -896,14 +928,11 @@ td { padding: 12px 18px; font-size: 12px; color: var(--text); }
       </select>
     </div>
 
-    <label class="modal-checkbox">
-      <input type="checkbox" id="bulkModalGlobalApply" checked>
-      <span>Навчити систему (зберегти в постійний реєстр overrides.json та BigQuery)</span>
-    </label>
+    <div class="modal-help-text">Категорія зміниться лише для вибраних сторінок і збережеться для наступних зрізів.</div>
 
     <div class="modal-actions">
       <button type="button" class="export-btn" onclick="closeBulkEditModal()">Скасувати</button>
-      <button type="button" class="export-btn" style="background:var(--accent); color:var(--bg); border-color:var(--accent);" onclick="saveBulkCategoryOverride()">Застосувати до всіх</button>
+      <button type="button" class="export-btn" style="background:var(--accent); color:var(--bg); border-color:var(--accent);" id="bulkSaveBtn" onclick="saveBulkCategoryOverride()">Застосувати до всіх</button>
     </div>
   </div>
 </div>
@@ -936,8 +965,8 @@ const CLUSTER_NAMES = {
 
 const MODULE_DESCRIPTIONS = {
   sov: '<strong>🎯 Що в цьому розділі:</strong> Оцінка видимості та частки ринку Сільпо проти ключових конкурентів у ТОП-10 видачі Google за стратегічним ядром запитів.',
-  products: '<strong>🛍 Що в цьому розділі:</strong> Пошук хітових товарів і новинок конкурентів (MakeUp, Rozetka, Eva, Maudau, Zakaz). Допомагає комерції знаходити трендові SKU для введення в асортимент.',
-  categories: '<strong>📂 Що в цьому розділі:</strong> Аналіз підкатегорій та ніш ринку. Показує загальну ємність напрямків та динаміку окремих лістингів для планування асортименту.',
+  products: '<strong>🛍 Що в цьому розділі:</strong> Товари конкурентів (MakeUp, Rozetka, Eva, MauDau, Zakaz), які зараз знаходять у Google. Один рядок – один товар в усіх конкурентів. Натисни на рядок, щоб побачити сторінки й запити.',
+  categories: '<strong>📂 Що в цьому розділі:</strong> Ніші ринку: скільки пошукового трафіку збирають конкуренти, хто лідер, куди рухається попит і де в цьому Сільпо. Натисни на рядок, щоб побачити сторінки й запити.',
   promo: '<strong>🔥 Що в цьому розділі:</strong> Загальний попит споживачів у Google Trends (вгорі) + активні промо-лендінги та знижки конкурентів (у таблиці знизу).',
   help: '<strong>📖 Що в цьому розділі:</strong> Довідка, принципи роботи та правила користування дашбордом.'
 };
@@ -985,7 +1014,7 @@ let moversDebounceId = null;
 let domainFilterDebounceId = null;
 let trendsDebounceId = null;
 
-let _commercialOverrides = JSON.parse(localStorage.getItem('silpo_commercial_overrides') || '{}');
+let _commercialOverrides = {};
 
 // Змінні та кольори для динамічного вибору конкурентів у графіку (Chart 2)
 let customChartCompetitors = null;
@@ -1014,6 +1043,11 @@ function getOverrideKey(u) {
     .replace(/\/+$/, '');
 }
 
+// Ключ правки: версії /ua/ і /ru/ - це одна сторінка (так само рахує сервер)
+function overrideKey(u) {
+  return String(u || '').trim().toLowerCase().replace(/^https?:\/\/(www\.)?/, '').replace(/\/(ua|ru|uk|en)(?=\/|$)/, '').replace(/\/+$/, '');
+}
+
 function normalizeUrl(u) {
   return getOverrideKey(u);
 }
@@ -1026,40 +1060,35 @@ function linkMarkup(value) {
 }
 
 function fmtWowBadge(row) {
-  const compareDate = document.getElementById('periodCompare')?.value;
-  if (compareDate === 'none') {
-    if (row.is_new === true || row.is_new === 'True' || row.is_new === 1) {
-      return '<span class="tag-new">NEW</span>';
-    }
-    return '<span style="color:var(--muted)">—</span>';
-  }
-  const isNew = row.is_new === true || row.is_new === 'True' || row.is_new === 1;
-  if (isNew) return '<span class="tag-new">NEW</span>';
-  const pct = parseFloat(row.wow_pct);
-  const delta = parseInt(row.wow_delta);
-  if (isNaN(pct)) return '<span style="color:var(--muted)">—</span>';
-  const cls = pct > 0 ? 'wow-pos' : pct < 0 ? 'wow-neg' : '';
+  if (row.is_new) return '<span class="tag-new">NEW</span>';
+  if (row.wow_pct === null || row.wow_pct === undefined || isNaN(row.wow_pct)) return '<span style="color:var(--muted)">—</span>';
+  const pct = Number(row.wow_pct), delta = Math.round(row.wow_delta);
+  if (Math.abs(pct) < 0.05) return '<span style="color:var(--muted)">без змін</span>';
   const sign = pct > 0 ? '+' : '';
-  const dSign = delta > 0 ? '+' : '';
-  return `<span class="${cls}">${sign}${pct.toFixed(1)}% (${dSign}${fmtNum(delta)})</span>`;
+  return `<span class="${pct > 0 ? 'wow-pos' : 'wow-neg'}">${sign}${pct.toFixed(1)}% (${sign}${fmtNum(delta)})</span>`;
 }
 
-let _kwMapByUrl = null;
+let _kwMapByUrl = null, _kwMapDate = null;
 function getKeywordsForUrl(url) {
-  if (!_kwMapByUrl) {
+  const date = document.getElementById('periodSelect')?.value || '';
+  if (!_kwMapByUrl || _kwMapDate !== date) {
     _kwMapByUrl = {};
+    _kwMapDate = date;
     rawKeywordsHistory.forEach(k => {
+      if (date && k.date !== date) return;
       const u = (k.url || '').trim();
       if (u) {
         if (!_kwMapByUrl[u]) _kwMapByUrl[u] = [];
         _kwMapByUrl[u].push(k);
       }
     });
+    Object.values(_kwMapByUrl).forEach(list => list.sort((a, b) => (b.traffic || 0) - (a.traffic || 0)));
   }
   return _kwMapByUrl[url] || [];
 }
 
 function getHumanObjectName(row) {
+  if (row.name) return row.name;
   if (row.top_keyword && String(row.top_keyword).trim()) return row.top_keyword;
   const kws = getKeywordsForUrl(row.url);
   if (kws.length > 0 && kws[0].keyword) return kws[0].keyword;
@@ -1091,41 +1120,77 @@ function isExcludedSovDomain(domain) {
   return EXCLUDED_SOV_DOMAINS.some(exc => d === exc || d.endsWith('.' + exc));
 }
 
+function phraseRegex(phrase) {
+  const safe = phrase.toLowerCase().trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(?<![\\p{L}\\p{N}_])${safe}(?![\\p{L}\\p{N}_])`, 'u');
+}
+
+function phraseMatchesRow(rx, row) {
+  return rx.test(`${row.name || ''} | ${row.top_keyword || ''}`.toLowerCase());
+}
+
+let _phraseRules = [];
+function setOverrides(rules) {
+  _commercialOverrides = {};
+  _phraseRules = [];
+  Object.entries(rules || {}).forEach(([key, rule]) => {
+    if (key.startsWith('phrase:')) _phraseRules.push({ rx: phraseRegex(key.slice(7)), category: rule.category, length: key.length });
+    else if (key.includes('/')) _commercialOverrides[overrideKey(key)] = rule;
+    // старі правила за одним запитом навмисно не застосовуємо: вони чіпляли чужі товари
+  });
+  _phraseRules.sort((a, b) => b.length - a.length);
+}
+
 function applyCommercialOverridesToRow(row) {
-  const normUrl = getOverrideKey(row.url);
-  const rawUrl = (row.url || '').trim();
-  const rawName = (row.top_keyword || row.keyword || getHumanObjectName(row) || '').toLowerCase().trim();
-  
-  if (rawUrl && _commercialOverrides[rawUrl]) {
-    const rule = _commercialOverrides[rawUrl];
-    if (rule.category) row.category = rule.category;
-    if (rule.title || rule.name) row.top_keyword = rule.title || rule.name;
+  const rule = _commercialOverrides[overrideKey(row.url)];
+  if (rule) {
+    if (rule.category) { row.category = rule.category; row.category_src = 'manual'; }
+    if (rule.custom && rule.title) row.name = rule.title;
     return row;
   }
-
-  if (normUrl && _commercialOverrides[normUrl]) {
-    const rule = _commercialOverrides[normUrl];
-    if (rule.category) row.category = rule.category;
-    if (rule.title || rule.name) row.top_keyword = rule.title || rule.name;
-    return row;
-  }
-
-  if (rawName && _commercialOverrides[rawName]) {
-    const rule = _commercialOverrides[rawName];
-    if (rule.category) row.category = rule.category;
-    if (rule.title || rule.name) row.top_keyword = rule.title || rule.name;
-    return row;
-  }
-
+  const phrase = _phraseRules.find(p => phraseMatchesRow(p.rx, row));
+  if (phrase) { row.category = phrase.category; row.category_src = 'phrase'; }
   return row;
+}
+
+// Надсилає правку і повертає true лише тоді, коли сервер її справді зберіг
+async function postOverride(payload) {
+  try {
+    const res = await fetch(OVERRIDE_API_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+    const data = await res.json();
+    if (res.ok && data.status === 'success') return true;
+    showToast(`Правку не збережено: ${data.message || 'помилка сервера'}`, true);
+  } catch (e) {
+    showToast('Правку не збережено: немає зв’язку із сервером', true);
+  }
+  return false;
+}
+
+let _toastTimer = null;
+function showToast(text, isError = false) {
+  const el = document.getElementById('toast');
+  el.textContent = text;
+  el.style.borderColor = isError ? 'var(--warn)' : 'var(--green)';
+  el.style.display = 'block';
+  clearTimeout(_toastTimer);
+  _toastTimer = setTimeout(() => { el.style.display = 'none'; }, isError ? 8000 : 3500);
+}
+
+function refreshCommercialView() {
+  renderClusterCards();
+  const page = currentPage;
+  applyFilters();
+  currentPage = Math.min(page, Math.max(1, Math.ceil(filteredTableRows.length / PAGE_SIZE)));
+  renderCommercialTable();
 }
 
 /* ── SINGLE EDIT ── */
 let _editingRowContext = null;
 
-function openEditModalByIndex(globalIdx, event) {
+function openEditModalByIndex(globalIdx, event, pageIdx = 0) {
   if (event) { event.stopPropagation(); event.preventDefault(); }
-  const r = filteredTableRows[globalIdx];
+  const item = filteredTableRows[globalIdx];
+  const r = item && item.pages ? item.pages[pageIdx] : item;
   if (!r) return;
   const name = getHumanObjectName(r);
   const url = r.url || '';
@@ -1135,6 +1200,8 @@ function openEditModalByIndex(globalIdx, event) {
   document.getElementById('modalCustomTitle').value = '';
   document.getElementById('modalTargetUrl').value = url;
   document.getElementById('modalCategorySelect').value = cat;
+  document.getElementById('modalPhrase').value = '';
+  updatePhrasePreview();
   document.getElementById('categoryEditModal').style.display = 'flex';
 }
 
@@ -1143,56 +1210,43 @@ function closeEditModal() {
   _editingRowContext = null;
 }
 
+function updatePhrasePreview() {
+  const phrase = document.getElementById('modalPhrase').value.trim();
+  const out = document.getElementById('modalPhrasePreview');
+  if (phrase.length < 3) {
+    out.textContent = 'Порожнє поле: зміниться лише ця сторінка.';
+    return;
+  }
+  const rx = phraseRegex(phrase);
+  const date = document.getElementById('periodSelect')?.value;
+  const hits = rawPagesHistory.filter(r => r.date === date && phraseMatchesRow(rx, r));
+  out.textContent = hits.length
+    ? `Зачепить сторінок у цьому зрізі: ${hits.length}. Наприклад: ${hits.slice(0, 4).map(getHumanObjectName).join('; ')}`
+    : 'У цьому зрізі такої фрази немає. Правило спрацює, коли вона з’явиться.';
+}
+
 async function saveCategoryOverride() {
   if (!_editingRowContext) return;
-  const newCat = document.getElementById('modalCategorySelect').value;
-  const customTitle = (document.getElementById('modalCustomTitle').value || '').trim();
-  const isGlobal = document.getElementById('modalGlobalApply').checked;
-  const targetName = _editingRowContext.name.toLowerCase().trim();
-  const targetUrl = _editingRowContext.url;
-  const normUrl = getOverrideKey(targetUrl);
-
-  const overrideData = { 
-    category: newCat, 
-    title: customTitle || undefined,
-    original_name: targetName,
-    updated_at: new Date().toISOString()
-  };
-
-  if (targetUrl) _commercialOverrides[targetUrl] = overrideData;
-  if (normUrl) _commercialOverrides[normUrl] = overrideData;
-  if (targetName) _commercialOverrides[targetName] = overrideData;
-  if (customTitle) _commercialOverrides[customTitle.toLowerCase()] = overrideData;
-
-  localStorage.setItem('silpo_commercial_overrides', JSON.stringify(_commercialOverrides));
-
-  rawPagesHistory.forEach(r => {
-    if (r.url === targetUrl || getOverrideKey(r.url) === normUrl || (r.top_keyword && r.top_keyword.toLowerCase() === targetName)) {
-      r.category = newCat;
-      if (customTitle) r.top_keyword = customTitle;
-    } else {
-      applyCommercialOverridesToRow(r);
-    }
-  });
-
+  const category = document.getElementById('modalCategorySelect').value;
+  const title = document.getElementById('modalCustomTitle').value.trim();
+  const phrase = document.getElementById('modalPhrase').value.trim().toLowerCase();
+  if (phrase && phrase.length < 3) { showToast('Фраза закоротка, треба щонайменше 3 символи', true); return; }
+  const url = _editingRowContext.url;
+  const btn = document.getElementById('modalSaveBtn');
+  btn.disabled = true; btn.textContent = 'Зберігаю…';
+  const saved = await postOverride({ url, new_category: category, custom_title: title, phrase });
+  btn.disabled = false; btn.textContent = 'Зберегти';
+  if (!saved) return;
+  _commercialOverrides[overrideKey(url)] = title ? { category, title, custom: true } : { category };
+  if (phrase) {
+    _phraseRules = _phraseRules.filter(p => p.phrase !== phrase);
+    _phraseRules.unshift({ rx: phraseRegex(phrase), category, length: phrase.length, phrase });
+  }
+  rawPagesHistory.forEach(applyCommercialOverridesToRow);
+  _entityIndex = null;
   closeEditModal();
-  renderClusterCards();
-  applyFilters();
-
-  try {
-    fetch(OVERRIDE_API_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        url: targetUrl,
-        norm_url: normUrl,
-        name: targetName,
-        custom_title: customTitle,
-        new_category: newCat,
-        apply_global: isGlobal
-      })
-    }).then(res => res.json()).then(data => console.log('✅ Оверрайд збережено:', data)).catch(e => console.log('Помилка сервера:', e));
-  } catch(e) {}
+  refreshCommercialView();
+  showToast('Збережено');
 }
 
 /* ── BULK EDIT ── */
@@ -1211,9 +1265,9 @@ function toggleSelectAllOnPage(masterCheckbox) {
   const page = filteredTableRows.slice(start, start + PAGE_SIZE);
   
   if (masterCheckbox.checked) {
-    page.forEach(r => { if (r.url) selectedItemUrls.add(r.url); });
+    page.forEach(r => rowUrls(r).forEach(u => selectedItemUrls.add(u)));
   } else {
-    page.forEach(r => { if (r.url) selectedItemUrls.delete(r.url); });
+    page.forEach(r => rowUrls(r).forEach(u => selectedItemUrls.delete(u)));
   }
   
   updateBulkBar();
@@ -1251,42 +1305,19 @@ function closeBulkEditModal() {
 
 async function saveBulkCategoryOverride() {
   if (selectedItemUrls.size === 0) return;
-  const newCat = document.getElementById('bulkModalCategorySelect').value;
-  const isGlobal = document.getElementById('bulkModalGlobalApply').checked;
-  const urlsList = Array.from(selectedItemUrls);
-
-  urlsList.forEach(u => {
-    const norm = getOverrideKey(u);
-    const rule = { category: newCat, updated_at: new Date().toISOString() };
-    _commercialOverrides[u] = rule;
-    if (norm) _commercialOverrides[norm] = rule;
-  });
-
-  localStorage.setItem('silpo_commercial_overrides', JSON.stringify(_commercialOverrides));
-
-  const normSet = new Set(urlsList.map(getOverrideKey));
-  rawPagesHistory.forEach(r => {
-    if (selectedItemUrls.has(r.url) || normSet.has(getOverrideKey(r.url))) {
-      r.category = newCat;
-    }
-  });
-
+  const category = document.getElementById('bulkModalCategorySelect').value;
+  const urls = Array.from(selectedItemUrls);
+  const btn = document.getElementById('bulkSaveBtn');
+  btn.disabled = true; btn.textContent = 'Зберігаю…';
+  const saved = await postOverride({ urls, new_category: category });
+  btn.disabled = false; btn.textContent = 'Застосувати до всіх';
+  if (!saved) return;
+  urls.forEach(u => { _commercialOverrides[overrideKey(u)] = { category }; });
+  rawPagesHistory.forEach(applyCommercialOverridesToRow);
   closeBulkEditModal();
   clearBulkSelection();
-  renderClusterCards();
-  applyFilters();
-
-  try {
-    fetch(OVERRIDE_API_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        urls: urlsList,
-        new_category: newCat,
-        apply_global: isGlobal
-      })
-    }).then(res => res.json()).then(data => console.log('✅ Масовий оверрайд збережено:', data)).catch(e => console.log('Помилка масового збереження:', e));
-  } catch(e) {}
+  refreshCommercialView();
+  showToast(`Збережено сторінок: ${urls.length}`);
 }
 
 function downloadCSV(filename, headers, rows) {
@@ -1331,8 +1362,9 @@ function exportMoversTableCSV() {
 
 function exportCommercialTableCSV() { 
   if (!filteredTableRows || !filteredTableRows.length) return; 
-  const headers = ['Конкурент', "Назва об'єкта", 'URL', 'Напрямок', 'Тип сторінки', 'Трафік', 'Кількість ключів', 'Δ Динаміка %', 'Δ Трафік']; 
-  const rows = filteredTableRows.map(r => [r.competitor, getHumanObjectName(r), r.url, CLUSTER_NAMES[r.category] || r.category || 'Інше', r.page_type || '', Math.round(r.traffic), r.keywords_n || '', r.wow_pct !== null ? r.wow_pct.toFixed(1) + '%' : '', r.wow_delta || '']); 
+  if (activeModule !== 'promo') { exportEntitiesCSV(); return; }
+  const headers = ['Конкурент', "Назва об'єкта", 'Головний запит', 'URL', 'Напрямок', 'Тип сторінки', 'Трафік', 'Кількість ключів', 'Δ Динаміка %', 'Δ Трафік']; 
+  const rows = filteredTableRows.map(r => [r.competitor, getHumanObjectName(r), r.top_keyword || '', r.url, CLUSTER_NAMES[r.category] || r.category || 'Інше', r.page_type || '', Math.round(r.traffic), r.keywords_n || '', typeof r.wow_pct === 'number' ? r.wow_pct.toFixed(1) + '%' : '', r.wow_delta || '']); 
   downloadCSV(`${activeModule}_export_${document.getElementById('periodSelect')?.value || 'data'}.csv`, headers, rows); 
 }
 
@@ -1360,7 +1392,9 @@ function initCommercialDates() {
   if (dates.length > 0) { 
     document.getElementById('updateTime').textContent = `оновлено ${dates[0]}`; 
     if (pSel) pSel.value = dates[0]; 
-    if (pComp && dates.length > 1) pComp.value = dates[1]; 
+    // Serpstat оновлює дані не щотижня, тому за замовчуванням порівнюємо із зрізом близько місяця тому
+    const monthAgo = new Date(new Date(dates[0]) - 27 * 864e5).toISOString().slice(0, 10);
+    if (pComp && dates.length > 1) pComp.value = dates.find(d => d <= monthAgo) || dates[dates.length - 1];
   } 
   renderClusterCards(); 
   applyFilters(); 
@@ -1371,6 +1405,7 @@ function onDateSelectionChange() { renderClusterCards(); applyFilters(); }
 async function switchModule(mod, btn) {
   activeModule = mod;
   selectedCluster = 'all';
+  filteredTableRows = [];
   clearBulkSelection();
   
   if (window.location.hash.replace('#', '') !== mod) {
@@ -1411,14 +1446,14 @@ async function switchModule(mod, btn) {
     filtersBar.style.display = 'flex';
     promoControls.style.display = 'none';
     stdWrap.style.display = 'block';
-    document.getElementById('tableContextDesc').textContent = '🛍 Товари-новинки та картки SKU конкурентів';
+    document.getElementById('tableContextDesc').textContent = '🛍 Один рядок – один товар в усіх конкурентів';
     await loadCommercialData();
   } else if (mod === 'categories') {
     clusterCards.style.display = 'block';
     filtersBar.style.display = 'flex';
     promoControls.style.display = 'none';
     stdWrap.style.display = 'block';
-    document.getElementById('tableContextDesc').textContent = '📂 Матриця підкатегорій, лістингів та фільтрів ринку';
+    document.getElementById('tableContextDesc').textContent = '📂 Один рядок – одна ніша, усі сторінки конкурентів усередині';
     await loadCommercialData();
   } else if (mod === 'promo') {
     filtersBar.style.display = 'none';
@@ -1443,6 +1478,8 @@ function setEventFilter(evType, btn) {
   activeEventFilter = evType; 
   document.querySelectorAll('#eventFilterGroup .preset-btn').forEach(b => b.classList.remove('active')); 
   btn.classList.add('active'); 
+  mainSortCol = evType === 'spikes' || evType === 'multi' ? 'wow_delta' : 'traffic';
+  mainSortDir = 'desc';
   applyFilters(); 
 }
 
@@ -1496,8 +1533,11 @@ async function loadCommercialData() {
         if (ovRes.ok) serverOverrides = await ovRes.json();
       } catch (err) {}
 
-      const localOverrides = JSON.parse(localStorage.getItem('silpo_commercial_overrides') || '{}');
-      _commercialOverrides = { ...serverOverrides, ...localOverrides };
+      [_silpoData, _statuses] = await Promise.all([loadSmallJson('radar_silpo.json'), loadSmallJson('radar_statuses.json')]);
+
+      // Джерело правди - сервер. Старі локальні копії правок перебивали чужі зміни.
+      setOverrides(serverOverrides);
+      localStorage.removeItem('silpo_commercial_overrides');
 
       const pages = await pagesPromise;
       if (pages) {
@@ -1518,6 +1558,8 @@ async function loadCommercialData() {
         });
       }
       _kwMapByUrl = null;
+      _firstSeen = null;
+      _entityIndex = null;
     } catch(e) {
       console.error('Помилка завантаження GCS JSON:', e);
     }
@@ -1537,44 +1579,74 @@ function updateCommercialFilters() {
 function renderClusterCards() {
   const grid = document.getElementById('clusterCardsGrid');
   if (!grid) return;
-  const selectedDate = document.getElementById('periodSelect')?.value;
-  let base = rawPagesHistory;
-  if (selectedDate && base.some(r => Boolean(r.date))) base = base.filter(r => String(r.date).slice(0, 10) === selectedDate);
-  const targetType = (activeModule === 'products') ? 'product' : 'category';
-  const filteredByType = base.filter(r => (targetType === 'product') ? (r.page_type === 'product') : (r.page_type === 'category' || r.page_type === 'filter'));
-  const clusterTotals = { all: { count: filteredByType.length, traffic: filteredByType.reduce((s, r) => s + (parseFloat(r.traffic) || 0), 0) } };
-  filteredByType.forEach(r => { const cl = r.category || 'other'; if (!clusterTotals[cl]) clusterTotals[cl] = { count: 0, traffic: 0 }; clusterTotals[cl].count++; clusterTotals[cl].traffic += parseFloat(r.traffic) || 0; });
+  if (activeModule !== 'products' && activeModule !== 'categories') { grid.innerHTML = ''; return; }
+  const entities = buildEntities().filter(inNicheView);
+  const clusterTotals = { all: { count: entities.length, traffic: entities.reduce((sum, e) => sum + e.traffic, 0) } };
+  entities.forEach(e => { const cl = e.category || 'other'; if (!clusterTotals[cl]) clusterTotals[cl] = { count: 0, traffic: 0 }; clusterTotals[cl].count++; clusterTotals[cl].traffic += e.traffic; });
   const clusterOrder = ['all', 'food_drinks', 'beauty_health', 'kids', 'pets', 'home_kitchen', 'mpt_tech', 'sport_fitness', 'seasonal_camping', 'military_tactical', 'gifts_holidays', 'garden_plants', 'fashion_apparel', 'books_stationery', 'hobbies_crafts', 'auto_tools', 'adult_18', 'other'];
   grid.innerHTML = clusterOrder.filter(cl => clusterTotals[cl] && (clusterTotals[cl].count > 0 || cl === 'all')).map(cl => `
     <div class="cat-stat-box ${selectedCluster === cl ? 'active' : ''}" onclick="selectClusterCard('${cl}', this)">
       <div class="cat-stat-name">${escapeHTML(CLUSTER_NAMES[cl] || cl)}</div>
       <div class="cat-stat-traf">${fmtNum(clusterTotals[cl].traffic)}</div>
-      <div class="cat-stat-count">${clusterTotals[cl].count.toLocaleString('uk-UA')} ${activeModule === 'products' ? 'товарів' : 'категорій'}</div>
+      <div class="cat-stat-count">${clusterTotals[cl].count.toLocaleString('uk-UA')} ${activeModule === 'products' ? 'товарів' : 'ніш'}</div>
     </div>
   `).join('');
 }
 
 function selectClusterCard(cl, el) { selectedCluster = cl; document.querySelectorAll('.cat-stat-box').forEach(b => b.classList.remove('active')); if (el) el.classList.add('active'); applyFilters(); }
 
+// Дата, коли сторінка вперше з'явилась у зібраних даних
+let _firstSeen = null;
+function pageKey(r) { return r.competitor + '::' + overrideKey(r.url); }
+function firstSeenDate(r) {
+  if (!_firstSeen) {
+    _firstSeen = new Map();
+    rawPagesHistory.forEach(p => { const k = pageKey(p); const d = _firstSeen.get(k); if (!d || p.date < d) _firstSeen.set(k, p.date); });
+  }
+  return _firstSeen.get(pageKey(r));
+}
+
+function addDynamics(rows, compareDate, selectedDate) {
+  if (!compareDate || compareDate === 'none' || compareDate === selectedDate) {
+    return rows.map(r => ({ ...r, wow_delta: 0, wow_pct: null, is_new: false }));
+  }
+  const prevMap = new Map();
+  rawPagesHistory.forEach(r => { if (r.date === compareDate) prevMap.set(pageKey(r), parseFloat(r.traffic) || 0); });
+  return rows.map(r => {
+    const prev = prevMap.get(pageKey(r)) || 0;
+    const delta = prev ? (parseFloat(r.traffic) || 0) - prev : 0;
+    return { ...r, traffic_prev: prev, wow_delta: delta, wow_pct: prev ? delta / prev * 100 : null, is_new: !prev && firstSeenDate(r) > compareDate };
+  });
+}
+
+// Зростання рахуємо лише там, де воно помітне: від +20% і щонайменше +50 візитів
+function isGrowing(r) { return r.wow_pct !== null && r.wow_pct >= 20 && r.wow_delta >= 50; }
+
 function applyFilters() {
   if (activeModule === 'sov' || activeModule === 'help') return;
+  if (activeModule === 'promo') { applyPromoLocalFilters(); return; }
   const comp = document.getElementById('compFilter')?.value || '';
   const search = (document.getElementById('searchInput')?.value || '').toLowerCase().trim();
-  const selectedDate = document.getElementById('periodSelect')?.value;
-  const compareDate = document.getElementById('periodCompare')?.value;
-  let base = rawPagesHistory;
-  if (selectedDate && base.some(r => Boolean(r.date))) base = base.filter(r => String(r.date).slice(0, 10) === selectedDate);
-  if (compareDate && compareDate !== 'none' && compareDate !== selectedDate) {
-    const prevMap = new Map();
-    rawPagesHistory.filter(r => String(r.date).slice(0, 10) === compareDate).forEach(r => { prevMap.set(r.competitor + '::' + r.url, parseFloat(r.traffic) || 0); });
-    base = base.map(r => { const prevTraf = prevMap.get(r.competitor + '::' + r.url); const hasPrev = prevTraf !== undefined; const currTraf = parseFloat(r.traffic) || 0; const delta = hasPrev ? (currTraf - prevTraf) : currTraf; const pct = (hasPrev && prevTraf > 0) ? (delta / prevTraf * 100) : null; return { ...r, traffic_prev: prevTraf || 0, wow_delta: delta, wow_pct: pct, is_new: !hasPrev || prevTraf === 0 }; });
-  } else if (compareDate === 'none') { base = base.map(r => ({ ...r, wow_delta: 0, wow_pct: null })); }
-  if (activeModule === 'products') { base = base.filter(r => r.page_type === 'product'); } else if (activeModule === 'categories') { base = base.filter(r => r.page_type === 'category' || r.page_type === 'filter'); } else if (activeModule === 'promo') { applyPromoLocalFilters(); return; }
-  if (activeEventFilter === 'spikes') { base = base.filter(r => r.is_spike === true || r.is_spike === 'True' || (parseFloat(r.wow_pct) >= 20)); } else if (activeEventFilter === 'new') { base = base.filter(r => r.is_new === true || r.is_new === 'True' || r.is_new === 1); }
-  if (comp) base = base.filter(r => r.competitor === comp);
-  if (selectedCluster !== 'all') base = base.filter(r => (r.category || 'other') === selectedCluster);
-  if (search) { base = base.filter(r => (r.url || '').toLowerCase().includes(search) || getHumanObjectName(r).toLowerCase().includes(search)); }
-  filteredTableRows = base; sortCurrentRows(); updateCommercialKPIs(filteredTableRows); renderCommercialTable();
+  const status = document.getElementById('statusFilter')?.value || '';
+  const gapBtn = document.getElementById('gapPresetBtn');
+  const hasSilpo = silpoReady();
+  gapBtn.style.display = hasSilpo ? '' : 'none';
+  gapBtn.textContent = activeModule === 'products' ? '🎯 Перевірити наявність' : '🎯 Де ми слабкі';
+  gapBtn.title = activeModule === 'products' ? 'Товари, схожих на які немає в сайтмепі silpo.ua' : 'Ніші, де ми в топ-10 менш ніж за третиною попиту';
+  if (activeEventFilter === 'gap' && !hasSilpo) { setEventFilter('all', document.querySelector('#eventFilterGroup .preset-btn')); return; }
+  document.getElementById('nicheView').style.display = activeModule === 'categories' ? '' : 'none';
+  let rows = buildEntities(comp).filter(inNicheView);
+  if (activeEventFilter === 'spikes') rows = rows.filter(isGrowing);
+  else if (activeEventFilter === 'multi') rows = rows.filter(e => e.comps.filter(c => c.growing).length > 1);
+  else if (activeEventFilter === 'new') rows = rows.filter(e => e.is_new);
+  else if (activeEventFilter === 'stable') rows = rows.filter(e => e.stable);
+  else if (activeEventFilter === 'gap') rows = rows.filter(e => e.silpo.code === 'low' || e.silpo.code === 'no');
+  if (status === 'none') rows = rows.filter(e => !entityStatus(e).status);
+  else if (status) rows = rows.filter(e => entityStatus(e).status === status);
+  if (selectedCluster !== 'all') rows = rows.filter(e => (e.category || 'other') === selectedCluster);
+  if (search) rows = rows.filter(e => e.name.toLowerCase().includes(search) || e.pages.some(p => (p.url || '').toLowerCase().includes(search)
+    || getHumanObjectName(p).toLowerCase().includes(search) || String(p.top_keyword || '').toLowerCase().includes(search)));
+  filteredTableRows = rows; currentPage = 1; sortCurrentRows(); updateCommercialKPIs(filteredTableRows); renderCommercialTable();
 }
 
 function applyPromoLocalFilters() {
@@ -1585,17 +1657,13 @@ function applyPromoLocalFilters() {
   const compareDate = document.getElementById('periodCompare')?.value || dates[1] || 'none';
   let base = rawPagesHistory.filter(r => (r.page_type === 'promo' || r.page_type === 'blog'));
   if (selectedDate && base.some(r => Boolean(r.date))) base = base.filter(r => String(r.date).slice(0, 10) === selectedDate);
-  if (compareDate && compareDate !== 'none' && compareDate !== selectedDate) {
-    const prevMap = new Map();
-    rawPagesHistory.filter(r => (r.page_type === 'promo' || r.page_type === 'blog') && String(r.date).slice(0, 10) === compareDate).forEach(r => { prevMap.set(r.competitor + '::' + r.url, parseFloat(r.traffic) || 0); });
-    base = base.map(r => { const prevTraf = prevMap.get(r.competitor + '::' + r.url); const hasPrev = prevTraf !== undefined; const currTraf = parseFloat(r.traffic) || 0; const delta = hasPrev ? (currTraf - prevTraf) : currTraf; const pct = (hasPrev && prevTraf > 0) ? (delta / prevTraf * 100) : null; return { ...r, traffic_prev: prevTraf || 0, wow_delta: delta, wow_pct: pct, is_new: !hasPrev || prevTraf === 0 }; });
-  }
+  base = addDynamics(base, compareDate, selectedDate);
   const uniquePromoMap = new Map();
   base.forEach(r => { const key = (r.competitor || '') + '::' + (r.url || ''); if (!uniquePromoMap.has(key)) { uniquePromoMap.set(key, r); } });
   base = Array.from(uniquePromoMap.values());
   if (pComp) base = base.filter(r => r.competitor === pComp);
   if (pSearch) { base = base.filter(r => (r.url || '').toLowerCase().includes(pSearch) || getHumanObjectName(r).toLowerCase().includes(pSearch)); }
-  filteredTableRows = base; sortCurrentRows(); updateCommercialKPIs(filteredTableRows); renderCommercialTable();
+  filteredTableRows = base; currentPage = 1; sortCurrentRows(); updateCommercialKPIs(filteredTableRows); renderCommercialTable();
 }
 
 function queueApplyPromoFilters() { clearTimeout(promoDebounceId); promoDebounceId = setTimeout(applyPromoLocalFilters, 180); }
@@ -1606,30 +1674,33 @@ function sortCurrentRows() { filteredTableRows.sort((a, b) => { let valA = a[mai
 function updateCommercialKPIs(data) {
   const total = data.length;
   const newCount = data.filter(r => r.is_new === true || r.is_new === 'True' || r.is_new === 1).length;
-  const spikesCount = data.filter(r => parseFloat(r.wow_pct) >= 20).length;
+  const spikesCount = data.filter(isGrowing).length;
   const totalTraffic = data.reduce((s, r) => s + (parseFloat(r.traffic) || 0), 0);
-  document.getElementById('lbl-card-1').textContent = activeModule === 'products' ? 'Товарів у зрізі' : 'Категорій у зрізі';
+  document.getElementById('lbl-card-1').textContent = activeModule === 'products' ? 'Товарів' : activeModule === 'categories' ? 'Ніш' : 'Промо-сторінок';
   document.getElementById('stat-card-1').textContent = total.toLocaleString('uk-UA');
   document.getElementById('sub-card-1').textContent = 'за обраними фільтрами';
-  document.getElementById('lbl-card-2').textContent = 'Новинки ринку';
+  document.getElementById('lbl-card-2').textContent = 'Вперше в топі';
   document.getElementById('stat-card-2').textContent = newCount.toLocaleString('uk-UA');
-  document.getElementById('sub-card-2').textContent = "з'явились вперше";
-  document.getElementById('lbl-card-3').textContent = 'Сплески росту';
+  document.getElementById('sub-card-2').textContent = activeModule === 'promo' ? 'раніше не потрапляли в збір' : 'і тримаються від 2 зрізів';
+  document.getElementById('lbl-card-3').textContent = 'Ростуть';
   document.getElementById('stat-card-3').textContent = spikesCount.toLocaleString('uk-UA');
-  document.getElementById('sub-card-3').textContent = 'ріст WoW ≥ 20%';
+  document.getElementById('sub-card-3').textContent = 'від +20% і +50 візитів';
   document.getElementById('lbl-card-4').textContent = 'Пошуковий трафік';
   document.getElementById('stat-card-4').textContent = fmtNum(totalTraffic);
-  document.getElementById('sub-card-4').textContent = 'сумарна оцінка';
+  document.getElementById('sub-card-4').textContent = 'без брендових запитів магазинів';
   const counterEl = document.getElementById('tableCounter');
-  if (counterEl) counterEl.innerHTML = `Всього у зрізі: <strong>${rawPagesHistory.length.toLocaleString()}</strong> | Відфільтровано: <strong>${total.toLocaleString()}</strong>`;
+  const date = document.getElementById('periodSelect')?.value;
+  const inSlice = rawPagesHistory.reduce((n, r) => n + (r.date === date ? 1 : 0), 0);
+  if (counterEl) counterEl.innerHTML = `Сторінок у зрізі: <strong>${inSlice.toLocaleString('uk-UA')}</strong> | Показано за фільтрами: <strong>${total.toLocaleString('uk-UA')}</strong>`;
 }
 
 function renderCommercialTable() {
   const tbody = document.getElementById('mainTableBody');
   if (!filteredTableRows.length) { tbody.innerHTML = '<div class="loading">За вказаними фільтрами даних не знайдено</div>'; renderPagination(0); return; }
+  if (activeModule !== 'promo') { renderEntityTable(tbody); return; }
   const start = (currentPage - 1) * PAGE_SIZE; const page = filteredTableRows.slice(start, start + PAGE_SIZE);
   let colNameTitle = "ТОП-ЗАПИТ / НАЗВА ОБ'ЄКТА";
-  if (activeModule === 'products') colNameTitle = "ТОВАР (ГОЛОВНИЙ ЗАПИТ)";
+  if (activeModule === 'products') colNameTitle = "ТОВАР / ГОЛОВНИЙ ЗАПИТ";
   else if (activeModule === 'categories') colNameTitle = "ПІДКАТЕГОРІЯ / ЛІСТИНГ";
   else if (activeModule === 'promo') colNameTitle = "АКЦІЯ / ПРОМО-СТОРІНКА";
   const compareDate = document.getElementById('periodCompare')?.value;
@@ -1646,7 +1717,7 @@ function renderCommercialTable() {
     ${activeModule !== 'promo' ? `<th onclick="sortTable('category', false)">НАПРЯМОК ↕</th>` : ''}
     <th class="num" onclick="sortTable('traffic', true)">ТРАФІК ↕</th>
     <th class="num" onclick="sortTable('keywords_n', true)">КЛЮЧІВ ↕</th>
-    <th class="num" onclick="sortTable('wow_pct', true)">${dynamicColTitle} ↕</th>
+    <th class="num" onclick="sortTable('wow_delta', true)">${dynamicColTitle} ↕</th>
   </tr></thead><tbody>`;
 
   page.forEach((r, idx) => {
@@ -1657,18 +1728,264 @@ function renderCommercialTable() {
       ${activeModule !== 'promo' ? `<td style="text-align:center;" onclick="event.stopPropagation();"><input type="checkbox" ${isSelected ? 'checked' : ''} onchange="toggleSelectRow('${escapeHTML(r.url)}', event)"></td>` : ''}
       <td style="color:var(--muted); font-size:10px;"><span id="${rowId}-arrow">${kws.length ? '▶' : ''}</span></td>
       <td><span class="comp-badge">${escapeHTML(r.competitor || '—')}</span></td>
-      <td><div style="font-weight:700; color:var(--text); margin-bottom:2px;">${escapeHTML(name)}</div><div class="url-cell">${linkMarkup(r.url)}</div></td>
-      ${activeModule !== 'promo' ? `<td><div class="cluster-badge-wrap"><span class="cluster-badge ${clusterCls}">${escapeHTML(clusterLabel)}</span><button type="button" class="edit-cat-btn" title="Змінити категорію чи назву" onclick="openEditModalByIndex(${globalIdx}, event)">✏️</button></div></td>` : ''}
+      <td><div style="font-weight:700; color:var(--text); margin-bottom:2px;">${escapeHTML(name)}</div>${r.top_keyword && String(r.top_keyword).toLowerCase() !== String(name).toLowerCase() ? `<div style="font-size:11px; color:var(--muted); margin-bottom:2px;">запит: ${escapeHTML(r.top_keyword)}</div>` : ''}<div class="url-cell">${linkMarkup(r.url)}</div></td>
+      ${activeModule !== 'promo' ? `<td><div class="cluster-badge-wrap"><span class="cluster-badge ${clusterCls}">${escapeHTML(clusterLabel)}</span><button type="button" class="edit-cat-btn" title="${r.category_src === 'manual' ? 'Категорію задано вручну. Змінити' : 'Змінити категорію чи назву'}" onclick="openEditModalByIndex(${globalIdx}, event)">✏️</button>${r.category_src === 'manual' ? '<span title="Задано вручну" style="color:var(--green); font-size:11px;">✓</span>' : ''}</div></td>` : ''}
       <td class="num" style="font-weight:700; color:#00e5a0;">${fmtNum(r.traffic)}</td>
       <td class="num">${r.keywords_n || kws.length || '—'}</td>
       <td class="num">${fmtWowBadge(r)}</td>
     </tr>`;
-    if (kws.length > 0) { html += `<tr id="${rowId}-kw" style="display:none; background:var(--surface2);"><td colspan="${activeModule !== 'promo' ? '8' : '7'}" style="padding:12px 24px 12px 50px;"><table style="width:100%; font-size:11px;"><thead><tr style="background:transparent;"><th style="color:var(--muted);">ТОП-КЛЮЧ</th><th class="num" style="color:var(--muted);">ПОЗИЦІЯ</th><th class="num" style="color:var(--muted);">ЧАСТОТНІСТЬ</th><th class="num" style="color:var(--accent);">ТРАФІК</th></tr></thead><tbody>${kws.slice(0, 5).map(k => `<tr><td><strong>${escapeHTML(k.keyword)}</strong></td><td class="num">${escapeHTML(k.position)}</td><td class="num">${fmtNum(k.volume)}</td><td class="num" style="color:var(--accent); font-weight:600;">${fmtNum(k.traffic)}</td></tr>`).join('')}</tbody></table></td></tr>`; }
+    if (kws.length > 0) { html += `<tr id="${rowId}-kw" style="display:none; background:var(--surface2);"><td colspan="${activeModule !== 'promo' ? '8' : '7'}" style="padding:12px 24px 12px 50px;"><table style="width:100%; font-size:11px;"><thead><tr style="background:transparent;"><th style="color:var(--muted);">ТОП-КЛЮЧ</th><th class="num" style="color:var(--muted);">ПОЗИЦІЯ</th><th class="num" style="color:var(--muted);">ЧАСТОТНІСТЬ</th><th class="num" style="color:var(--accent);">ТРАФІК</th></tr></thead><tbody>${kws.slice(0, 10).map(k => `<tr><td><strong>${escapeHTML(k.keyword)}</strong></td><td class="num">${escapeHTML(k.position)}</td><td class="num">${fmtNum(k.volume)}</td><td class="num" style="color:var(--accent); font-weight:600;">${fmtNum(k.traffic)}</td></tr>`).join('')}</tbody></table></td></tr>`; }
   });
   html += `</tbody></table>`;
   tbody.innerHTML = html;
   renderPagination(filteredTableRows.length);
 }
+
+/* ── РАДАР: один рядок = один товар або одна ніша в усіх конкурентів ── */
+const STATUS_LABELS = { sent: 'Передали комерції', progress: 'Заводимо', done: 'Завели', skip: 'Не беремо', seo: 'SEO в роботі' };
+let _silpoData = null, _statuses = null, _entityIndex = null;
+
+async function loadSmallJson(name) {
+  try {
+    const res = await fetch(`${GCS_BASE_URL}${name}?t=${Date.now()}`, { cache: 'no-store' });
+    return res.ok ? await res.json() : null;
+  } catch (e) { return null; }
+}
+
+// Сторінки брендів і дрібні ніші (менше 1 000 візитів) не змішуємо з основними
+const SMALL_NICHE = 1000;
+function inNicheView(e) {
+  if (activeModule !== 'categories') return true;
+  const view = document.getElementById('nicheView').value, brand = e.name.startsWith('Бренд: ');
+  if (view === 'all') return true;
+  if (view === 'brands') return brand;
+  return !brand && (view === 'small') === (Math.max(e.traffic, e.traffic_prev) < SMALL_NICHE);
+}
+function onNicheViewChange() { renderClusterCards(); applyFilters(); }
+
+function rowUrls(r) { return r.pages ? r.pages.map(p => p.url) : [r.url]; }
+function silpoReady() {
+  if (!_silpoData) return false;
+  return activeModule === 'products' ? _silpoData.catalog_size > 0 || Boolean(_silpoData.gsc?.endDate) : Object.keys(_silpoData.niches || {}).length > 0;
+}
+
+// До якого товару чи ніші належить сторінка: беремо з найсвіжішого зрізу, де вона є
+function getEntityIndex() {
+  if (_entityIndex) return _entityIndex;
+  const dates = [...new Set(rawPagesHistory.map(r => r.date).filter(Boolean))].sort();
+  const owner = new Map(), latest = new Map(), names = new Map(), pos = new Map(dates.map((d, i) => [d, i]));
+  rawPagesHistory.forEach(r => {
+    const isProduct = r.page_type === 'product', isNiche = r.page_type === 'category' || r.page_type === 'filter';
+    if (!isProduct && !isNiche) return;
+    r._key = pageKey(r);
+    if (latest.has(r._key) && latest.get(r._key) > r.date) return;
+    latest.set(r._key, r.date);
+    owner.set(r._key, isProduct ? 'p:' + (r.group || r._key) : r.niche ? 'n:' + r.niche : 'p:' + r._key);
+    if (isProduct && r.group_name) names.set(r.group, r.group_name);
+  });
+  // id -> конкурент -> трафік за кожен зріз
+  const history = new Map();
+  rawPagesHistory.forEach(r => {
+    if (!r._key) return;
+    const id = owner.get(r._key);
+    let byComp = history.get(id);
+    if (!byComp) history.set(id, byComp = new Map());
+    let row = byComp.get(r.competitor);
+    if (!row) byComp.set(r.competitor, row = new Float64Array(dates.length));
+    row[pos.get(r.date)] += Number(r.traffic) || 0;
+  });
+  return _entityIndex = { dates, pos, owner, names, history };
+}
+
+function silpoInfo(id, name) {
+  if (activeModule === 'products') {
+    if (!_silpoData?.catalog_size && !_silpoData?.gsc?.endDate) return { code: '', text: '' };
+    const hit = _silpoData.products?.[id.slice(2)], seen = _silpoData.positions?.[id.slice(2)];
+    if (seen?.card) return { code: 'top', text: hit ? (hit.exact ? 'Є' : 'Є схожий') : 'Є схожий', sub: `позиція ${Math.round(seen.pos)}`, url: seen.url, title: `За запитом «${seen.keyword}» Google показує нашу картку товару` };
+    const byCategory = seen ? `розділ на позиції ${Math.round(seen.pos)}` : '';
+    if (hit) return { code: 'top', text: hit.exact ? 'Є' : 'Є схожий', sub: seen ? byCategory : _silpoData.gsc?.endDate ? 'не видно в Google' : '', url: hit.url, title: `Товар у Сільпо: ${hit.name}` };
+    return { code: 'no', text: 'Перевірити наявність', sub: byCategory, url: seen?.url, title: 'Схожого товару в сайтмепі silpo.ua немає' };
+  }
+  const o = _silpoData?.niches?.[name];
+  if (!o) return { code: 'na', text: 'немає даних' };
+  const main = o.main || {}, title = `Головний запит: ${main.keyword}, ${main.pos ? 'позиція ' + Math.round(main.pos) : 'нас не видно'}. Search Console, ${_silpoData.gsc.startDate} – ${_silpoData.gsc.endDate}`;
+  if (!o.seen) return { code: o.queries < 5 ? 'na' : 'no', text: 'Не видно', sub: `жодного з ${o.queries} запитів`, title };
+  return { code: o.share >= 0.33 ? 'top' : 'low', text: `Топ-10: ${o.top10} із ${o.queries}`, sub: `видно за ${o.seen}${o.queries < 5 ? ', мало даних' : ''}`, url: main.url, title };
+}
+
+function buildEntities(comp = '') {
+  const { dates, pos, owner, names, history } = getEntityIndex();
+  const selected = document.getElementById('periodSelect')?.value, compare = document.getElementById('periodCompare')?.value;
+  const at = pos.get(selected), before = compare !== selected ? pos.get(compare) : undefined;
+  if (at === undefined) return [];
+  const groups = new Map();
+  rawPagesHistory.forEach(r => {
+    if (r.date !== selected || !r._key || (r.page_type === 'product') !== (activeModule === 'products') || (comp && r.competitor !== comp)) return;
+    const id = owner.get(r._key);
+    if (!groups.has(id)) groups.set(id, []);
+    groups.get(id).push(r);
+  });
+  return [...groups].map(([id, pages]) => {
+    pages.sort((a, b) => b.traffic - a.traffic);
+    const lead = pages[0], byComp = [...history.get(id)].filter(([c]) => !comp || c === comp);
+    const spark = dates.slice(0, at + 1).map((_, i) => byComp.reduce((sum, [, row]) => sum + row[i], 0));
+    const traffic = spark[at], prev = before === undefined ? 0 : (before <= at ? spark[before] : byComp.reduce((sum, [, row]) => sum + row[before], 0));
+    const comps = byComp.filter(([, row]) => row[at] > 0).map(([name, row]) => {
+      const was = before === undefined ? 0 : row[before];
+      return { name, traffic: row[at], growing: was > 0 && row[at] >= 1.2 * was && row[at] - was >= 50 };
+    }).sort((a, b) => b.traffic - a.traffic);
+    const weights = {};
+    pages.forEach(p => { const c = p.category || 'other'; weights[c] = (weights[c] || 0) + (Number(p.traffic) || 0); });
+    const custom = pages.map(p => _commercialOverrides[overrideKey(p.url)]).find(r => r && r.custom && r.title)?.title;
+    const name = id.startsWith('n:') ? id.slice(2) : (custom || (pages.length === 1 ? getHumanObjectName(lead) : names.get(id.slice(2)) || getHumanObjectName(lead)));
+    const seen = spark.filter(v => v > 0).length, first = spark.findIndex(v => v > 0), recent = spark.slice(-8);
+    return {
+      id, name, pages, comps, spark, traffic, category: Object.keys(weights).sort((a, b) => weights[b] - weights[a])[0], competitor: comps.length,
+      category_src: pages.every(p => p.category_src === 'manual') ? 'manual' : '', top_keyword: lead.top_keyword, url: lead.url,
+      traffic_prev: prev, wow_delta: prev ? traffic - prev : 0, wow_pct: prev ? (traffic - prev) / prev * 100 : null,
+      is_new: before !== undefined && first > before && seen >= 2, just_seen: before !== undefined && first === at,
+      stable: recent.length === 8 && recent.filter(v => v > 0).length >= 7 && traffic >= 0.7 * [...recent].sort((a, b) => a - b)[4] && traffic >= 300,
+      silpo: silpoInfo(id, name), statusKeys: id.startsWith('n:') ? [id] : pages.map(p => 'p:' + overrideKey(p.url))
+    };
+  });
+}
+
+function entityStatus(e) {
+  return e.statusKeys.map(k => _statuses?.[k]).filter(Boolean).sort((a, b) => String(b.updated_at).localeCompare(String(a.updated_at)))[0] || {};
+}
+
+function sparkline(values, dates) {
+  const w = 110, h = 28, max = Math.max(...values, 1), step = values.length > 1 ? w / (values.length - 1) : 0;
+  const pts = values.map((v, i) => `${(i * step).toFixed(1)},${(h - 2 - v / max * (h - 5)).toFixed(1)}`);
+  const last = pts[pts.length - 1].split(',');
+  return `<svg width="${w + 6}" height="${h}" viewBox="0 0 ${w + 6} ${h}" role="img" aria-label="Трафік за ${values.length} зрізів"><title>${dates[0]} – ${dates[values.length - 1]}. Максимум: ${fmtNum(max)}. Нуль означає, що не потрапив у збір.</title>
+    <polyline points="${pts.join(' ')}" fill="none" stroke="var(--accent2)" stroke-width="1.6" stroke-linejoin="round"/><circle cx="${last[0]}" cy="${last[1]}" r="2.6" fill="var(--accent2)"/></svg>`;
+}
+
+function statusSelect(e, idx) {
+  const st = entityStatus(e);
+  return `<select class="status-select ${st.status ? 'is-set' : ''}" aria-label="Статус" onchange="saveEntityStatus(${idx}, { status: this.value })"><option value="">Без рішення</option>${
+    Object.entries(STATUS_LABELS).map(([k, v]) => `<option value="${k}" ${st.status === k ? 'selected' : ''}>${v}</option>`).join('')}</select>${
+    st.comment ? `<div class="ent-note">💬 ${escapeHTML(st.comment)}</div>` : ''}`;
+}
+
+function entityDynamics(e) {
+  if (e.is_new) return '<span class="tag-new">ВПЕРШЕ</span>';
+  if (e.just_seen) return '<span style="color:var(--muted)" title="З’явився лише в цьому зрізі. Чекаємо підтвердження наступним.">1-й зріз</span>';
+  return fmtWowBadge(e);
+}
+
+function renderEntityTable(tbody) {
+  const start = (currentPage - 1) * PAGE_SIZE, page = filteredTableRows.slice(start, start + PAGE_SIZE);
+  const isProducts = activeModule === 'products', showSilpo = silpoReady(), { dates } = getEntityIndex();
+  const allSelected = page.every(e => rowUrls(e).every(u => selectedItemUrls.has(u)));
+  let html = `<table><thead><tr>
+    <th style="width:30px; text-align:center;"><input type="checkbox" onchange="toggleSelectAllOnPage(this)" ${allSelected ? 'checked' : ''} title="Вибрати всі на сторінці"></th>
+    <th style="width:20px;"></th>
+    <th onclick="sortTable('name', false)">${isProducts ? 'ТОВАР' : 'НІША'} ↕</th>
+    <th onclick="sortTable('competitor', true)">ХТО В ТОПІ ↕</th>
+    <th onclick="sortTable('category', false)">НАПРЯМОК ↕</th>
+    ${showSilpo ? '<th>У СІЛЬПО</th>' : ''}
+    <th class="num" onclick="sortTable('traffic', true)">ТРАФІК ↕</th>
+    <th>ТРЕНД</th>
+    <th class="num" onclick="sortTable('wow_delta', true)">Δ ДИНАМІКА ↕</th>
+    <th>СТАТУС</th>
+  </tr></thead><tbody>`;
+  page.forEach((e, i) => {
+    const idx = start + i, rowId = `row-${idx}`, urls = rowUrls(e), isSelected = urls.every(u => selectedItemUrls.has(u)), one = e.pages.length === 1;
+    const query = e.top_keyword && String(e.top_keyword).toLowerCase() !== e.name.toLowerCase() ? `запит: ${escapeHTML(e.top_keyword)}` : '';
+    const link = one ? `<a href="${escapeHTML(e.url.startsWith('http') ? e.url : 'https://' + e.url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">відкрити ↗</a>` : `сторінок: ${e.pages.length}`;
+    const sl = e.silpo, slText = `<span class="silpo-tag silpo-${sl.code}">${escapeHTML(sl.text)}</span>`;
+    html += `<tr class="${isSelected ? 'selected-row' : ''} ${entityStatus(e).status === 'skip' ? 'ent-skip' : ''}" style="cursor:pointer;" onclick="toggleEntity(${idx})">
+      <td style="text-align:center;" onclick="event.stopPropagation();"><input type="checkbox" ${isSelected ? 'checked' : ''} onchange="toggleSelectEntity(${idx})"></td>
+      <td style="color:var(--muted); font-size:10px;"><span id="${rowId}-arrow">▶</span></td>
+      <td><div class="ent-name">${escapeHTML(e.name)}</div><div class="ent-sub">${[query, link].filter(Boolean).join(' · ')}</div></td>
+      <td><div class="comp-list">${e.comps.map(c => `<span class="comp-badge" title="${fmtNum(c.traffic)} візитів">${escapeHTML(c.name.replace(/(\.com)?\.ua$/, ''))}${c.growing ? '<span class="comp-up" title="Росте">↑</span>' : ''}</span>`).join('')}</div></td>
+      <td onclick="event.stopPropagation();"><div class="cluster-badge-wrap"><span class="cluster-badge cl-${e.category || 'other'}">${escapeHTML(CLUSTER_NAMES[e.category] || e.category || 'Інше')}</span><button type="button" class="edit-cat-btn" title="${one ? 'Змінити категорію чи назву' : 'Змінити категорію всіх сторінок рядка'}" onclick="${one ? `openEditModalByIndex(${idx}, event)` : `editEntityPages(${idx}, event)`}">✏️</button>${e.category_src === 'manual' ? '<span title="Задано вручну" style="color:var(--green); font-size:11px;">✓</span>' : ''}</div></td>
+      ${showSilpo ? `<td title="${escapeHTML(sl.title || '')}">${/^https?:\/\//.test(sl.url || '') ? `<a href="${escapeHTML(sl.url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">${slText}</a>` : slText}${sl.sub ? `<div class="ent-sub">${escapeHTML(sl.sub)}</div>` : ''}</td>` : ''}
+      <td class="num" style="font-weight:700; color:var(--green);">${fmtNum(e.traffic)}</td>
+      <td>${sparkline(e.spark, dates)}</td>
+      <td class="num">${entityDynamics(e)}</td>
+      <td onclick="event.stopPropagation();" id="${rowId}-status">${statusSelect(e, idx)}</td>
+    </tr><tr id="${rowId}-kw" style="display:none; background:var(--surface2);"><td colspan="${showSilpo ? 10 : 9}" style="padding:14px 24px 16px 50px;"></td></tr>`;
+  });
+  tbody.innerHTML = html + '</tbody></table>';
+  renderPagination(filteredTableRows.length);
+}
+
+function toggleEntity(idx) {
+  const box = document.getElementById(`row-${idx}-kw`), e = filteredTableRows[idx];
+  if (!box || !e) return;
+  if (box.style.display === 'none') box.firstElementChild.innerHTML = entityDetails(e, idx);
+  toggleRowKeys(`row-${idx}`);
+}
+
+function entityDetails(e, idx) {
+  const best = new Map();
+  e.pages.forEach(p => getKeywordsForUrl(p.url).forEach(k => {
+    const id = `${k.keyword}|${p.competitor}`;
+    if (!best.has(id) || best.get(id).position > k.position) best.set(id, { ...k, competitor: p.competitor });
+  }));
+  const kws = [...best.values()].sort((a, b) => b.traffic - a.traffic).slice(0, 12), st = entityStatus(e);
+  const short = c => escapeHTML(String(c || '').replace(/(\.com)?\.ua$/, ''));
+  const pages = e.pages.slice(0, 15).map((p, i) => `<tr><td><span class="comp-badge">${short(p.competitor)}</span></td><td><strong>${escapeHTML(getHumanObjectName(p))}</strong><div class="url-cell">${linkMarkup(p.url)}</div></td><td class="num">${fmtNum(p.traffic)}</td><td><button type="button" class="edit-cat-btn" title="Змінити категорію чи назву цієї сторінки" onclick="openEditModalByIndex(${idx}, event, ${i})">✏️</button></td></tr>`).join('');
+  const more = e.pages.length > 15 ? `<div class="ent-sub" style="margin-top:6px;">Ще сторінок: ${e.pages.length - 15}</div>` : '';
+  return `<div class="ent-details"><div><h4>СТОРІНКИ КОНКУРЕНТІВ</h4><table><tbody>${pages}</tbody></table>${more}</div>
+    <div><h4>ЗАПИТИ</h4><table><thead><tr style="background:transparent;"><th>Запит</th><th>Де</th><th class="num">Позиція</th><th class="num">Частотність</th></tr></thead><tbody>${kws.map(k => `<tr><td><strong>${escapeHTML(k.keyword)}</strong></td><td>${short(k.competitor)}</td><td class="num">${escapeHTML(k.position)}</td><td class="num">${fmtNum(k.volume)}</td></tr>`).join('')}</tbody></table></div></div>
+    <div class="ent-comment"><input id="cmt-${idx}" maxlength="500" style="flex:1; min-width:220px;" placeholder="Коментар: що вирішили, хто займається" value="${escapeHTML(st.comment || '')}"><input id="cma-${idx}" maxlength="60" style="width:130px;" placeholder="Твоє ім’я" value="${escapeHTML(savedAuthor())}"><button type="button" class="export-btn" onclick="saveEntityComment(${idx})">Зберегти коментар</button></div>
+    ${st.updated_at ? `<div class="ent-sub" style="margin-top:6px;">Остання зміна: ${escapeHTML([st.author, String(st.updated_at).slice(0, 10)].filter(Boolean).join(', '))}</div>` : ''}`;
+}
+
+function savedAuthor() { try { return localStorage.getItem('radar_author') || ''; } catch (e) { return ''; } }
+function saveEntityComment(idx) {
+  const author = document.getElementById(`cma-${idx}`).value.trim();
+  try { localStorage.setItem('radar_author', author); } catch (e) {}
+  saveEntityStatus(idx, { comment: document.getElementById(`cmt-${idx}`).value.trim() });
+}
+
+async function saveEntityStatus(idx, change) {
+  const e = filteredTableRows[idx], old = entityStatus(e);
+  const next = { status: old.status || '', comment: old.comment || '', author: savedAuthor(), ...change };
+  const saved = await postOverride({ action: 'status', keys: e.statusKeys, ...next });
+  if (saved) {
+    _statuses = _statuses || {};
+    e.statusKeys.forEach(k => { if (next.status || next.comment) _statuses[k] = { ...next, updated_at: new Date().toISOString() }; else delete _statuses[k]; });
+    showToast('Збережено');
+  }
+  const cell = document.getElementById(`row-${idx}-status`);
+  if (cell && filteredTableRows[idx] === e) {
+    cell.innerHTML = statusSelect(e, idx);
+    cell.parentElement.classList.toggle('ent-skip', entityStatus(e).status === 'skip');
+  }
+}
+
+function toggleSelectEntity(idx) {
+  const urls = rowUrls(filteredTableRows[idx]), on = urls.every(u => selectedItemUrls.has(u));
+  urls.forEach(u => on ? selectedItemUrls.delete(u) : selectedItemUrls.add(u));
+  updateBulkBar();
+  renderCommercialTable();
+}
+
+function editEntityPages(idx, event) {
+  event.stopPropagation();
+  selectedItemUrls = new Set(rowUrls(filteredTableRows[idx]));
+  document.getElementById('bulkModalCategorySelect').value = filteredTableRows[idx].category;
+  updateBulkBar();
+  renderCommercialTable();
+  openBulkEditModal();
+}
+
+function exportEntitiesCSV() {
+  const headers = [activeModule === 'products' ? 'Товар' : 'Ніша', 'Головний запит', 'Хто в топі', 'Напрямок', 'У Сільпо', 'Трафік', 'Динаміка %', 'Динаміка, візитів', 'Статус', 'Коментар', 'Сторінки'];
+  const rows = filteredTableRows.map(e => {
+    const st = entityStatus(e);
+    return [e.name, e.top_keyword || '', e.comps.map(c => c.name).join(', '), CLUSTER_NAMES[e.category] || 'Інше', [e.silpo.text, e.silpo.sub].filter(Boolean).join(', '), Math.round(e.traffic),
+      e.wow_pct === null ? '' : e.wow_pct.toFixed(1), Math.round(e.wow_delta) || '', STATUS_LABELS[st.status] || '', st.comment || '', rowUrls(e).join(' ')];
+  });
+  downloadCSV(`${activeModule}_export_${document.getElementById('periodSelect')?.value || 'data'}.csv`, headers, rows);
+}
+
+document.getElementById('statusFilter').innerHTML = '<option value="">Усі статуси</option><option value="none">Без рішення</option>' + Object.entries(STATUS_LABELS).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
 
 function toggleRowKeys(rowId) { const kwRow = document.getElementById(`${rowId}-kw`); const arrow = document.getElementById(`${rowId}-arrow`); if (!kwRow) return; const isHidden = kwRow.style.display === 'none'; kwRow.style.display = isHidden ? '' : 'none'; if (arrow) arrow.textContent = isHidden ? '▼' : '▶'; }
 function renderPagination(total) { const pages = Math.ceil(total / PAGE_SIZE); const pgButtons = document.getElementById('paginationButtons'); if (!pgButtons) return; if (pages <= 1) { pgButtons.innerHTML = ''; return; } let html = `<button class="page-btn" onclick="goPage(${currentPage-1})" ${currentPage<=1?'disabled':''}>←</button>`; for (let i = Math.max(1, currentPage-2); i <= Math.min(pages, currentPage+2); i++) { html += `<button class="page-btn ${i===currentPage?'active':''}" onclick="goPage(${i})">${i}</button>`; } html += `<button class="page-btn" onclick="goPage(${currentPage+1})" ${currentPage>=pages?'disabled':''}>→</button>`; pgButtons.innerHTML = html; }
