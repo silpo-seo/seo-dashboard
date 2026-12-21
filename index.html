@@ -910,6 +910,7 @@ td { padding: 12px 18px; font-size: 12px; color: var(--text); }
 
 <script>
 const GCS_BASE_URL = 'https://storage.googleapis.com/silpo-seo-dashboard-data/';
+const GCS_META_URL = 'https://storage.googleapis.com/storage/v1/b/silpo-seo-dashboard-data/o/';
 const OVERRIDE_API_URL = 'https://europe-west1-sturdy-gate-504111-b8.cloudfunctions.net/update-category-override';
 
 const CLUSTER_NAMES = {
@@ -1445,9 +1446,50 @@ function setEventFilter(evType, btn) {
   applyFilters(); 
 }
 
+/* ── ШВИДКІ ФАЙЛИ (папка fast/ у бакеті, їх готує split_dashboard_data.py) ──
+   Беремо їх, лише якщо вони зроблені з поточної версії великого файлу.
+   Інакше повертаємо null, і дашборд вантажить великий файл, як раніше. */
+async function getFastIndex(name, sourceFile) {
+  try {
+    const [idxRes, metaRes] = await Promise.all([
+      fetch(`${GCS_BASE_URL}fast/${name}.index.json`, { cache: 'no-cache' }),
+      fetch(`${GCS_META_URL}${sourceFile}?fields=md5Hash`, { cache: 'no-store' })
+    ]);
+    if (!idxRes.ok || !metaRes.ok) return null;
+    const [index, meta] = await Promise.all([idxRes.json(), metaRes.json()]);
+    if (index.source_md5 === meta.md5Hash) return index;
+    console.warn(`Швидкі файли ${name} застаріли, вантажу повний файл`);
+  } catch (e) {
+    console.warn(`Швидкі файли ${name} недоступні, вантажу повний файл`, e);
+  }
+  return null;
+}
+
+async function fetchFastFile(file, version) {
+  const res = await fetch(`${GCS_BASE_URL}fast/${file}?v=${version}`);
+  if (!res.ok) throw new Error(`${file}: HTTP ${res.status}`);
+  return res.json();
+}
+
+async function loadHistoryFile(name) {
+  const index = await getFastIndex(`${name}_v2`, `${name}_v2.json`);
+  if (index) {
+    try { return await fetchFastFile(`${name}_v2.json`, index.version); } catch (e) { console.warn(e); }
+  }
+  let res = await fetch(`${GCS_BASE_URL}${name}_v2.json?t=${Date.now()}`, { cache: 'no-store' });
+  if (!res.ok) res = await fetch(`${GCS_BASE_URL}${name}.json?t=${Date.now()}`, { cache: 'no-store' });
+  return res.ok ? res.json() : null;
+}
+
 async function loadCommercialData() {
   if (!rawPagesHistory.length) {
     try {
+      // Обидва файли вантажимо паралельно, а не один за одним
+      const pagesPromise = loadHistoryFile('pages_history');
+      const keywordsPromise = loadHistoryFile('keywords_history');
+      keywordsPromise.catch(() => {});
+      pagesPromise.catch(() => {});
+
       let serverOverrides = {};
       try {
         const ovRes = await fetch(`${GCS_BASE_URL}overrides.json?t=${Date.now()}`, { cache: 'no-store' });
@@ -1457,11 +1499,9 @@ async function loadCommercialData() {
       const localOverrides = JSON.parse(localStorage.getItem('silpo_commercial_overrides') || '{}');
       _commercialOverrides = { ...serverOverrides, ...localOverrides };
 
-      let resP = await fetch(`${GCS_BASE_URL}pages_history_v2.json?t=${Date.now()}`, { cache: 'no-store' });
-      if (!resP.ok) resP = await fetch(`${GCS_BASE_URL}pages_history.json?t=${Date.now()}`, { cache: 'no-store' });
-
-      if (resP.ok) {
-        rawPagesHistory = await resP.json();
+      const pages = await pagesPromise;
+      if (pages) {
+        rawPagesHistory = pages;
         rawPagesHistory = rawPagesHistory.filter(r => !isLavkaTraditsiy(r) && !isExcludedSovDomain(r.competitor));
         rawPagesHistory.forEach(r => {
           if (r.date) r.date = String(r.date).slice(0, 10);
@@ -1469,11 +1509,9 @@ async function loadCommercialData() {
         });
       }
       
-      let resK = await fetch(`${GCS_BASE_URL}keywords_history_v2.json?t=${Date.now()}`, { cache: 'no-store' });
-      if (!resK.ok) resK = await fetch(`${GCS_BASE_URL}keywords_history.json?t=${Date.now()}`, { cache: 'no-store' });
-      
-      if (resK.ok) {
-        rawKeywordsHistory = await resK.json();
+      const keywords = await keywordsPromise;
+      if (keywords) {
+        rawKeywordsHistory = keywords;
         rawKeywordsHistory = rawKeywordsHistory.filter(k => !isLavkaTraditsiy(k) && !isExcludedSovDomain(k.domain || k.competitor));
         rawKeywordsHistory.forEach(k => {
           if (k.date) k.date = String(k.date).slice(0, 10);
@@ -1906,15 +1944,71 @@ function sortSov4(col, isNum) { toggleSovSort(sovSortState.movers, col, isNum, (
 function isSilpoRecord(domain, url) { return (domain || '').toLowerCase().includes('silpo') || (url || '').toLowerCase().includes('silpo.ua'); }
 function resetSovCaches() { _sovDateCache = null; _sovRows = []; _namespaceRows = []; _moverRows = []; _sovRowsReady = false; _namespaceRowsReady = false; _moverRowsReady = false; }
 
+// _bqCompetitorsDynamics - детальні рядки (у швидкому режимі лише для вибраних дат)
+// _sovTrendRows - рядки за всі дати для графіка й списків (у швидкому режимі вже підсумовані)
+let _sovFastIndex = null, _sovTrendRows = [], _sovDateSelectionId = 0;
+const _sovRowsByDate = new Map();
+
+async function loadSOVFast() {
+  const index = await getFastIndex('sov', 'competitors_dynamics.json');
+  if (!index) return false;
+  try {
+    const latest = Object.keys(index.dates).sort().reverse().slice(0, 2);
+    _sovFastIndex = index;
+    const [summary] = await Promise.all([fetchFastFile('sov-summary.json', index.summary), ensureSovDates(latest)]);
+    _sovTrendRows = summary.t.map((traffic, i) => ({
+      date: summary.dates[summary.a[i]],
+      domain: summary.dom[summary.d[i]],
+      namespace: summary.ns[summary.n[i]],
+      estimated_traffic: traffic
+    })).filter(r => !isExcludedSovDomain(r.domain));
+    return true;
+  } catch (e) {
+    console.warn('Швидкі файли SOV не завантажились, вантажу повний файл', e);
+    _sovFastIndex = null;
+    return false;
+  }
+}
+
+async function ensureSovDates(dates) {
+  if (!_sovFastIndex) return;
+  const wanted = [...new Set(dates)].filter(d => _sovFastIndex.dates[d]);
+  await Promise.all(wanted.filter(d => !_sovRowsByDate.has(d)).map(async d => {
+    const s = await fetchFastFile(`sov-${d}.json`, _sovFastIndex.dates[d]);
+    const rows = s.t.map((traffic, i) => ({
+      date: d,
+      domain: s.dom[s.d[i]],
+      keyword: s.kw[s.k[i]],
+      namespace: s.ns[s.n[i]],
+      target_url: s.tgt[s.g[i]],
+      url: s.u[i],
+      position: s.p[i],
+      search_volume: s.s[i],
+      estimated_traffic: traffic
+    })).filter(r => !isExcludedSovDomain(r.domain));
+    _sovRowsByDate.set(d, rows);
+  }));
+  return wanted;
+}
+
+function useSovDates(dates) {
+  if (_sovFastIndex) _bqCompetitorsDynamics = [...new Set(dates)].flatMap(d => _sovRowsByDate.get(d) || []);
+}
+
 async function loadSOVData() {
   if (!_bqLoaded) {
     try {
-      const res = await fetch(`${GCS_BASE_URL}competitors_dynamics.json?t=${Date.now()}`, { cache: 'no-store' });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json();
-      _bqCompetitorsDynamics = (Array.isArray(data) ? data : [])
-        .filter(r => !isLavkaTraditsiy(r) && !isExcludedSovDomain(r.domain))
-        .map(r => ({ ...r, date: r.date ? String(r.date).slice(0, 10) : '' }));
+      if (await loadSOVFast()) {
+        useSovDates(Object.keys(_sovFastIndex.dates).sort().reverse().slice(0, 2));
+      } else {
+        const res = await fetch(`${GCS_BASE_URL}competitors_dynamics.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        _bqCompetitorsDynamics = (Array.isArray(data) ? data : [])
+          .filter(r => !isLavkaTraditsiy(r) && !isExcludedSovDomain(r.domain))
+          .map(r => ({ ...r, date: r.date ? String(r.date).slice(0, 10) : '' }));
+        _sovTrendRows = _bqCompetitorsDynamics;
+      }
       resetSovCaches();
       _bqLoaded = true;
     } catch (e) {
@@ -1922,16 +2016,47 @@ async function loadSOVData() {
       return;
     }
   }
+  const latestDates = getSovDates();
+  if (activeModule === 'sov' && latestDates.length) document.getElementById('updateTime').textContent = `оновлено ${latestDates[0]}`;
+  try {
+    await ensureSovDates(latestDates.slice(0, 2));
+    useSovDates(latestDates.slice(0, 2));
+  } catch (e) {
+    console.error('Не вдалося завантажити зріз SOV:', e);
+    return;
+  }
   applySovPeriodPreset();
 }
 
-function applySovPeriodPreset() { const dates = [...new Set(_bqCompetitorsDynamics.map(row => String(row.date || '').slice(0, 10)).filter(Boolean))].sort().reverse(); if (!dates.length) return; const pSel = document.getElementById('sovPeriodSelect'); const pComp = document.getElementById('sovPeriodCompare'); if (pSel) pSel.innerHTML = dates.map(d => `<option value="${d}">${d}</option>`).join(''); if (pComp) pComp.innerHTML = '<option value="none">Не порівнювати</option>' + dates.map(d => `<option value="${d}">${d}</option>`).join(''); selectedSovDate = dates[0]; prevSovDate = dates[1] || dates[0]; if (pSel) pSel.value = selectedSovDate; if (pComp && dates.length > 1) pComp.value = dates[1]; populateSovFilters(); resetSovCaches(); renderExecSOVTable(); renderExecChart(); renderExecNamespaceTable(); currentMoversPage = 1; renderMoversTable(); updateSOVKPIs(); }
-function onSovDateSelectionChange() { const pSel = document.getElementById('sovPeriodSelect'); const pComp = document.getElementById('sovPeriodCompare'); if (pSel) selectedSovDate = pSel.value; if (pComp) prevSovDate = pComp.value; resetSovCaches(); renderExecSOVTable(); renderExecChart(); renderExecNamespaceTable(); currentMoversPage = 1; renderMoversTable(); updateSOVKPIs(); }
-function updateSOVKPIs() { const clean = _bqCompetitorsDynamics.filter(r => !isExcludedSovDomain(r.domain)); const domainsCount = new Set(clean.map(r => r.domain).filter(Boolean)).size; const silpoTraf = clean.filter(k => isSilpoRecord(k.domain, k.url)).reduce((s, k) => s + (parseFloat(k.estimated_traffic) || 0), 0); const totalKeys = new Set(_bqCompetitorsDynamics.map(r => r.keyword).filter(Boolean)).size; document.getElementById('lbl-card-1').textContent = 'Унікальних доменів'; document.getElementById('stat-card-1').textContent = domainsCount.toLocaleString('uk-UA'); document.getElementById('sub-card-1').textContent = 'у ТОП-10 видачі'; document.getElementById('lbl-card-2').textContent = 'Трафік Сільпо'; document.getElementById('stat-card-2').textContent = fmtNum(silpoTraf); document.getElementById('sub-card-2').textContent = 'оцінка за SOV'; document.getElementById('lbl-card-3').textContent = 'Зрізів дати'; document.getElementById('stat-card-3').textContent = [...new Set(_bqCompetitorsDynamics.map(r => r.date))].length.toLocaleString('uk-UA'); document.getElementById('sub-card-3').textContent = 'у BigQuery базі'; document.getElementById('lbl-card-4').textContent = 'Ключів у ядрі'; document.getElementById('stat-card-4').textContent = totalKeys.toLocaleString('uk-UA'); document.getElementById('sub-card-4').textContent = 'відстежується щотижня'; }
+function getSovDates() {
+  if (_sovFastIndex) return Object.keys(_sovFastIndex.dates).sort().reverse();
+  return [...new Set(_bqCompetitorsDynamics.map(row => String(row.date || '').slice(0, 10)).filter(Boolean))].sort().reverse();
+}
+
+function applySovPeriodPreset() { const dates = getSovDates(); if (!dates.length) return; const pSel = document.getElementById('sovPeriodSelect'); const pComp = document.getElementById('sovPeriodCompare'); if (pSel) pSel.innerHTML = dates.map(d => `<option value="${d}">${d}</option>`).join(''); if (pComp) pComp.innerHTML = '<option value="none">Не порівнювати</option>' + dates.map(d => `<option value="${d}">${d}</option>`).join(''); selectedSovDate = dates[0]; prevSovDate = dates[1] || dates[0]; if (pSel) pSel.value = selectedSovDate; if (pComp && dates.length > 1) pComp.value = dates[1]; populateSovFilters(); resetSovCaches(); renderExecSOVTable(); renderExecChart(); renderExecNamespaceTable(); currentMoversPage = 1; renderMoversTable(); updateSOVKPIs(); }
+async function onSovDateSelectionChange() {
+  const pSel = document.getElementById('sovPeriodSelect');
+  const pComp = document.getElementById('sovPeriodCompare');
+  const nextDate = pSel ? pSel.value : selectedSovDate;
+  const nextPrev = pComp ? pComp.value : prevSovDate;
+  const selectionId = ++_sovDateSelectionId;
+  try {
+    await ensureSovDates([nextDate, nextPrev]);
+  } catch (e) {
+    console.error('Не вдалося завантажити зріз SOV:', e);
+    if (selectionId === _sovDateSelectionId) { if (pSel) pSel.value = selectedSovDate; if (pComp) pComp.value = prevSovDate; }
+    return;
+  }
+  if (selectionId !== _sovDateSelectionId) return; // поки вантажили, вибрали іншу дату
+  selectedSovDate = nextDate;
+  prevSovDate = nextPrev;
+  useSovDates([nextDate, nextPrev]);
+  resetSovCaches(); renderExecSOVTable(); renderExecChart(); renderExecNamespaceTable(); currentMoversPage = 1; renderMoversTable(); updateSOVKPIs(); }
+function updateSOVKPIs() { const clean = _sovTrendRows.filter(r => !isExcludedSovDomain(r.domain)); const domainsCount = new Set(clean.map(r => r.domain).filter(Boolean)).size; const silpoTraf = _sovFastIndex ? Object.entries(_sovFastIndex.silpo_traffic).filter(([d]) => !isExcludedSovDomain(d)).reduce((s, [, t]) => s + t, 0) : clean.filter(k => isSilpoRecord(k.domain, k.url)).reduce((s, k) => s + (parseFloat(k.estimated_traffic) || 0), 0); const totalKeys = _sovFastIndex ? _sovFastIndex.keywords : new Set(_bqCompetitorsDynamics.map(r => r.keyword).filter(Boolean)).size; document.getElementById('lbl-card-1').textContent = 'Унікальних доменів'; document.getElementById('stat-card-1').textContent = domainsCount.toLocaleString('uk-UA'); document.getElementById('sub-card-1').textContent = 'у ТОП-10 видачі'; document.getElementById('lbl-card-2').textContent = 'Трафік Сільпо'; document.getElementById('stat-card-2').textContent = fmtNum(silpoTraf); document.getElementById('sub-card-2').textContent = 'оцінка за SOV'; document.getElementById('lbl-card-3').textContent = 'Зрізів дати'; document.getElementById('stat-card-3').textContent = [...new Set(_sovTrendRows.map(r => r.date))].length.toLocaleString('uk-UA'); document.getElementById('sub-card-3').textContent = 'у BigQuery базі'; document.getElementById('lbl-card-4').textContent = 'Ключів у ядрі'; document.getElementById('stat-card-4').textContent = totalKeys.toLocaleString('uk-UA'); document.getElementById('sub-card-4').textContent = 'відстежується щотижня'; }
 
 function populateSovFilters() {
   if (!_bqCompetitorsDynamics.length) return;
-  const cleanData = _bqCompetitorsDynamics.filter(r => !isExcludedSovDomain(r.domain));
+  const cleanData = _sovTrendRows.filter(r => !isExcludedSovDomain(r.domain));
   const namespaces = [...new Set(cleanData.map(r => r.namespace || r.category || 'Загальне').filter(Boolean))].sort();
   ['sovNamespaceFilter', 'chart2NamespaceFilter', 'table4NamespaceFilter'].forEach(id => {
     const el = document.getElementById(id);
@@ -1956,7 +2081,7 @@ function queueFilterDomainDropdown() { clearTimeout(domainFilterDebounceId); dom
 function filterDomainDropdown() { const query = (document.getElementById('domainSearchInput')?.value || '').toLowerCase().trim(); let list = _top100DomainsList; if (query) list = _allDomainsSortedList.filter(d => d.toLowerCase().includes(query)).slice(0, 100); populateDomainSelectOptions(list.length ? list : _top100DomainsList); onDomainChange(); }
 function onDomainChange() { _namespaceRowsReady = false; renderExecNamespaceTable(); }
 function onSovFilterChange() { _sovRowsReady = false; renderExecSOVTable(); }
-function getSovDateContext() { if (_sovDateCache) return _sovDateCache; const dates = [...new Set(_bqCompetitorsDynamics.map(row => String(row.date || '').slice(0, 10)).filter(Boolean))].sort().reverse(); if (!selectedSovDate && dates.length) { selectedSovDate = dates[0]; prevSovDate = dates[1] || dates[0]; } const clean = _bqCompetitorsDynamics.filter(r => !isExcludedSovDomain(r.domain)); const isNoComp = (prevSovDate === 'none'); const currRows = clean.filter(r => String(r.date).slice(0, 10) === String(selectedSovDate)); const prevRows = isNoComp ? [] : clean.filter(r => String(r.date).slice(0, 10) === String(prevSovDate)); _sovDateCache = { dates, currDate: selectedSovDate, prevDate: prevSovDate, isSingleDate: isNoComp || (selectedSovDate === prevSovDate), currRows, prevRows }; return _sovDateCache; }
+function getSovDateContext() { if (_sovDateCache) return _sovDateCache; const dates = getSovDates(); if (!selectedSovDate && dates.length) { selectedSovDate = dates[0]; prevSovDate = dates[1] || dates[0]; } const clean = _bqCompetitorsDynamics.filter(r => !isExcludedSovDomain(r.domain)); const isNoComp = (prevSovDate === 'none'); const currRows = clean.filter(r => String(r.date).slice(0, 10) === String(selectedSovDate)); const prevRows = isNoComp ? [] : clean.filter(r => String(r.date).slice(0, 10) === String(prevSovDate)); _sovDateCache = { dates, currDate: selectedSovDate, prevDate: prevSovDate, isSingleDate: isNoComp || (selectedSovDate === prevSovDate), currRows, prevRows }; return _sovDateCache; }
 
 function renderExecSOVTable() { 
   if (!_bqCompetitorsDynamics.length) return; 
@@ -2105,7 +2230,7 @@ function resetChartCompetitors() {
 function getCurrentChartDefaults() {
   const selectedNs = document.getElementById('chart2NamespaceFilter')?.value || '';
   const totalByDomain = new Map();
-  _bqCompetitorsDynamics
+  _sovTrendRows
     .filter(r => !isExcludedSovDomain(r.domain) && (!selectedNs || (r.namespace || r.category || 'Загальне') === selectedNs))
     .forEach(row => {
       const traffic = parseFloat(row.estimated_traffic) || 0;
@@ -2129,7 +2254,7 @@ function renderExecChart() {
   const totalByDomain = new Map();
   const trafficByDate = new Map();
 
-  _bqCompetitorsDynamics
+  _sovTrendRows
     .filter(r => !isExcludedSovDomain(r.domain) && (!selectedNs || (r.namespace || r.category || 'Загальне') === selectedNs))
     .forEach(row => {
       const traffic = parseFloat(row.estimated_traffic) || 0;
